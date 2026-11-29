@@ -1,5 +1,14 @@
 # Changelog - Vanilla Outsider: Better Dogs (MC 1.20.1)
 
+## [1.7.33+1.20.1] - 2026-11-29
+
+### Fixed
+- **Null-Safe Blood Feud Target UUID Matching & Mixin Accessor Guards** (`WolfFriendlyFireHelper`, `WolfMobMixin`, `WolfMixin`) (BL-BD-056):
+  - Promoted `WolfFriendlyFireHelper.targetsInBloodFeud` to public null- and empty-safe `matchesBloodFeudTarget(@Nullable Wolf, @Nullable Wolf)` and `matchesBloodFeudTarget(@Nullable WolfExtensions, @Nullable Wolf)` overloads checking both `feudTarget` and `target.getStringUUID()` with zero state mutation.
+  - Replaced the raw `wolfExt.betterdogs$getBloodFeudTarget().equals(targetWolf.getStringUUID())` dereference in `WolfMobMixin.betterdogs$gatekeeperSetTarget` with `WolfFriendlyFireHelper.matchesBloodFeudTarget(wolfExt, targetWolf)`.
+  - Null-guarded `this.betterdogs$bloodFeudTarget` inside `WolfMixin.betterdogs$getBloodFeudTarget()` and `WolfMixin.betterdogs$hasBloodFeud()`.
+  - Expanded `BloodFeudTest` (`NullFeudStubWolf` via `sun.misc.Unsafe`, Java 17 compatible) verifying null/empty feud targets, null/empty target UUIDs, matching/mismatching pairs, zero state mutation, and a `common/src/main/java` source-contract scan.
+
 ## [1.7.32+1.20.1] - 2026-11-28
 
 ### Fixed
