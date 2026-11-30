@@ -40,6 +40,7 @@ public class BetterDogsGameRules {
     public static GameRule<Boolean> BD_DOGS_EAT_COOKED_FOOD;
     public static GameRule<Boolean> BD_ENABLE_REFUSE_GROUND_FOOD;
     public static GameRule<Integer> BD_REFUSE_GROUND_FOOD_CHANCE;
+    public static GameRule<Boolean> BD_HOOVER_QUIRK_ENABLED;
     public static GameRule<Boolean> BD_DEBUGGING;
     public static GameRule<Boolean> BD_NEMESIS_SYSTEM;
     public static GameRule<Integer> BD_NEMESIS_DURATION_DAYS;
@@ -211,6 +212,10 @@ public class BetterDogsGameRules {
                 config.getEnableRefuseGroundFood());
         BD_REFUSE_GROUND_FOOD_CHANCE = registerInteger("betterdogs:bd_refuse_ground_food_chance", BETTER_DOGS,
                 config.getRefuseGroundFoodChance());
+        BD_HOOVER_QUIRK_ENABLED = registerBoolean("betterdogs:bd_hoover_quirk_enabled", BETTER_DOGS,
+                config != null ? config.getEnableHooverQuirk() : true);
+        DynamicGameRuleManager.getDynamicRules().put("betterdogs:bdHooverQuirkEnabled", BD_HOOVER_QUIRK_ENABLED);
+        DynamicGameRuleManager.getDynamicRules().put("betterdogs:hooverQuirkEnabled", BD_HOOVER_QUIRK_ENABLED);
         BD_FRIENDLY_FIRE = registerBoolean("betterdogs:bd_friendly_fire_protection", BETTER_DOGS,
                 config.getEnableFriendlyFireProtection());
         BD_CREEPER_AWARENESS = registerBoolean("betterdogs:bd_creeper_awareness",
@@ -478,7 +483,23 @@ public class BetterDogsGameRules {
         if (level == null || rule == null) {
             return fallback;
         }
-        return DynamicGameRuleManager.getBoolean(level, rule);
+        try {
+            if (level instanceof net.minecraft.server.level.ServerLevel serverLevel) {
+                net.minecraft.world.level.gamerules.GameRules rules = serverLevel.getGameRules();
+                if (rules != null) {
+                    Boolean value = rules.get(rule);
+                    return value != null ? value : fallback;
+                }
+                return fallback;
+            }
+            return DynamicGameRuleManager.getBoolean(level, rule);
+        } catch (Throwable t) {
+            return fallback;
+        }
+    }
+
+    public static boolean isHooverQuirkEnabled(net.minecraft.world.level.Level level) {
+        return getBoolean(level, BD_HOOVER_QUIRK_ENABLED, true);
     }
 
     public static int getInt(net.minecraft.world.level.Level level, GameRule<Integer> rule, int fallback) {

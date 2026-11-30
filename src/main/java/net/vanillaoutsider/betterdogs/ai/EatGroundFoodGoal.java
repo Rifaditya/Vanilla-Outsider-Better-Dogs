@@ -7,6 +7,7 @@ import java.util.List;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.animal.wolf.Wolf;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.vanillaoutsider.betterdogs.registry.BetterDogsGameRules;
 import net.vanillaoutsider.betterdogs.util.WolfDispositionHelper;
 import net.vanillaoutsider.betterdogs.util.WolfScavengeHelper;
 
@@ -42,7 +43,9 @@ public class EatGroundFoodGoal extends Goal {
         this.checkCooldown = 10 + wolf.getRandom().nextInt(11); // Cooldown of 10-20 ticks
 
         boolean isHurt = wolf.getHealth() < wolf.getMaxHealth();
-        boolean isHoover = WolfDispositionHelper.isHooverScavenger(wolf);
+        boolean isHoover = wolf.isTame()
+                && BetterDogsGameRules.isHooverQuirkEnabled(wolf.level())
+                && WolfDispositionHelper.isHooverScavenger(wolf);
 
         if (!isHurt && (!isHoover || this.digestionCooldown > 0)) {
             return false;
@@ -114,8 +117,11 @@ public class EatGroundFoodGoal extends Goal {
         if (!targetFood.isAlive())
             return false;
 
-        // Stop if fully healed unless dog has Hoover quirk
-        if (wolf.getHealth() >= wolf.getMaxHealth() && !WolfDispositionHelper.isHooverScavenger(wolf))
+        // Stop if fully healed unless tamed dog has active Hoover quirk
+        boolean hooverActive = wolf.isTame()
+                && BetterDogsGameRules.isHooverQuirkEnabled(wolf.level())
+                && WolfDispositionHelper.isHooverScavenger(wolf);
+        if (wolf.getHealth() >= wolf.getMaxHealth() && !hooverActive)
             return false;
 
         if (wolf.isTame() && wolf.isInSittingPose())

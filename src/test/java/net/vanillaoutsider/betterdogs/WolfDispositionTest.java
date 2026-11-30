@@ -1,11 +1,14 @@
 // Copyright (C) 2026 Dasik (Rifaditya) | GNU GPLv3
 package net.vanillaoutsider.betterdogs;
 
+import java.lang.reflect.Field;
 import java.util.UUID;
+import net.minecraft.world.entity.animal.wolf.Wolf;
 import net.vanillaoutsider.betterdogs.util.WolfDispositionHelper;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import sun.misc.Unsafe;
 
 public class WolfDispositionTest {
 
@@ -99,5 +102,157 @@ public class WolfDispositionTest {
         }
         Assertions.assertTrue(playfulCount >= 330 && playfulCount <= 470,
                 "Adult playful trait roll should center around 40% (observed: " + playfulCount + "/" + trials + ")");
+    }
+
+    @Test
+    @DisplayName("BL-BD-072: Verify weighted 10,000-UUID Hoover rate (~12.3%) and per-personality bounds")
+    public void testHooverWeightedPopulationDistributionAndBounds() {
+        int trials = 10_000;
+        int hooverCount = 0;
+
+        for (int i = 0; i < trials; i++) {
+            UUID id = new UUID(0x9E3779B97F4A7C15L * (i + 1L), i * 0xBF58476D1CE4E5B9L);
+            int mod = i % 5;
+            WolfPersonality personality = switch (mod) {
+                case 0 -> WolfPersonality.AGGRESSIVE; // 20%
+                case 1 -> WolfPersonality.PACIFIST;   // 20%
+                default -> WolfPersonality.NORMAL;    // 60%
+            };
+
+            int aggroChance = WolfDispositionHelper.getHooverChance(id, WolfPersonality.AGGRESSIVE);
+            int normalChance = WolfDispositionHelper.getHooverChance(id, WolfPersonality.NORMAL);
+            int pacifistChance = WolfDispositionHelper.getHooverChance(id, WolfPersonality.PACIFIST);
+
+            Assertions.assertTrue(aggroChance >= 10 && aggroChance <= 30,
+                    "AGGRESSIVE Hoover chance must stay in [10, 30], got " + aggroChance);
+            Assertions.assertTrue(normalChance >= 2 && normalChance <= 22,
+                    "NORMAL Hoover chance must stay in [2, 22], got " + normalChance);
+            Assertions.assertTrue(pacifistChance >= 0 && pacifistChance <= 15,
+                    "PACIFIST Hoover chance must stay in [0, 15], got " + pacifistChance);
+
+            if (WolfDispositionHelper.isHooverScavenger(id, personality)) {
+                hooverCount++;
+            }
+        }
+
+        double overallRate = (double) hooverCount / trials;
+        Assertions.assertTrue(overallRate >= 0.08 && overallRate <= 0.17,
+                "Weighted Hoover population incidence must be in [0.08, 0.17] (~12.3%), observed: " + overallRate);
+    }
+
+    @Test
+    @DisplayName("BL-BD-072: Verify isHooverScavenger(Wolf) rejects wild wolves and accepts eligible tamed dogs")
+    public void testHooverTamedOnlyGateWithUnsafeWolfStub() throws Exception {
+        UUID hooverUuid = null;
+        for (int i = 0; i < 10_000; i++) {
+            UUID candidate = new UUID(0x123456789ABCDEF0L + i, 0x0FEDCBA987654321L ^ (i * 31L));
+            if (WolfDispositionHelper.isHooverScavenger(candidate, WolfPersonality.AGGRESSIVE)) {
+                hooverUuid = candidate;
+                break;
+            }
+        }
+        Assertions.assertNotNull(hooverUuid, "Expected a deterministic Hoover-positive UUID");
+
+        Field theUnsafe = Unsafe.class.getDeclaredField("theUnsafe");
+        theUnsafe.setAccessible(true);
+        Unsafe unsafe = (Unsafe) theUnsafe.get(null);
+
+        HooverStubWolf wildWolf = (HooverStubWolf) unsafe.allocateInstance(HooverStubWolf.class);
+        wildWolf.init(hooverUuid, false, WolfPersonality.AGGRESSIVE);
+        Assertions.assertFalse(WolfDispositionHelper.isHooverScavenger(wildWolf),
+                "Wild wolf must never qualify as Hoover scavenger even with Hoover-positive UUID");
+
+        HooverStubWolf tamedWolf = (HooverStubWolf) unsafe.allocateInstance(HooverStubWolf.class);
+        tamedWolf.init(hooverUuid, true, WolfPersonality.AGGRESSIVE);
+        Assertions.assertTrue(WolfDispositionHelper.isHooverScavenger(tamedWolf),
+                "Tamed dog with Hoover-positive UUID must qualify as Hoover scavenger");
+    }
+
+    private static final class HooverStubWolf extends Wolf implements WolfExtensions {
+        private UUID uuid;
+        private boolean tame;
+        private WolfPersonality personality;
+
+        private HooverStubWolf() {
+            super(null, null);
+        }
+
+        void init(UUID uuid, boolean tame, WolfPersonality personality) {
+            this.uuid = uuid;
+            this.tame = tame;
+            this.personality = personality;
+        }
+
+        @Override public UUID getUUID() { return this.uuid; }
+        @Override public boolean isTame() { return this.tame; }
+        @Override public WolfPersonality betterdogs$getPersonality() { return this.personality; }
+        @Override public void betterdogs$setPersonality(WolfPersonality personality) { this.personality = personality; }
+        @Override public boolean betterdogs$hasPersonality() { return this.personality != null; }
+        @Override public int betterdogs$getLastDamageTime() { return 0; }
+        @Override public void betterdogs$setLastDamageTime(int time) {}
+        @Override public boolean betterdogs$isSubmissive() { return false; }
+        @Override public void betterdogs$setSubmissive(boolean submissive) {}
+        @Override public String betterdogs$getBloodFeudTarget() { return ""; }
+        @Override public void betterdogs$setBloodFeudTarget(String targetUuid) {}
+        @Override public boolean betterdogs$hasBloodFeud() { return false; }
+        @Override public long betterdogs$getLastMischiefDay() { return 0L; }
+        @Override public void betterdogs$setLastMischiefDay(long day) {}
+        @Override public boolean betterdogs$isBeingDisciplined() { return false; }
+        @Override public void betterdogs$setBeingDisciplined(boolean isBeingDisciplined) {}
+        @Override public void betterdogs$setSocialState(net.minecraft.world.entity.LivingEntity target, SocialAction action, int maxDurationTicks) {}
+        @Override public net.minecraft.world.entity.LivingEntity betterdogs$getSocialTarget() { return null; }
+        @Override public SocialAction betterdogs$getSocialAction() { return SocialAction.NONE; }
+        @Override public boolean betterdogs$isSocialModeActive() { return false; }
+        @Override public void betterdogs$tickSocialMode() {}
+        @Override public long betterdogs$getDNA() { return 0L; }
+        @Override public void betterdogs$setDNA(long dna) {}
+        @Override public float betterdogs$getSocialScale() { return 1.0f; }
+        @Override public void betterdogs$setSocialScale(float scale) {}
+        @Override public net.dasik.social.core.EntitySocialScheduler betterdogs$getScheduler() { return null; }
+        @Override public net.dasik.social.core.EntitySocialScheduler betterdogs$getOrInitializeScheduler() { return null; }
+        @Override public void betterdogs$tickScheduler() {}
+        @Override public int betterdogs$getAffinity(String targetUuid) { return 0; }
+        @Override public void betterdogs$adjustAffinity(String targetUuid, int delta) {}
+        @Override public UUID betterdogs$getLeaderUuid() { return null; }
+        @Override public void betterdogs$setLeaderUuid(UUID uuid) {}
+        @Override public boolean betterdogs$isGuardMode() { return false; }
+        @Override public void betterdogs$setGuardMode(boolean guardMode) {}
+        @Override public net.minecraft.core.BlockPos betterdogs$getGuardPos() { return null; }
+        @Override public void betterdogs$setGuardPos(net.minecraft.core.BlockPos pos) {}
+        @Override public boolean betterdogs$isSittingManually() { return false; }
+        @Override public void betterdogs$setSittingManually(boolean sitting) {}
+        @Override public boolean betterdogs$isAdoptable() { return false; }
+        @Override public void betterdogs$setAdoptable(boolean adoptable) {}
+        @Override public float betterdogs$getHealthBonus() { return 0.0f; }
+        @Override public void betterdogs$setHealthBonus(float hp) {}
+        @Override public float betterdogs$getDamageMod() { return 0.0f; }
+        @Override public void betterdogs$setDamageMod(float dmg) {}
+        @Override public float betterdogs$getSpeedMod() { return 0.0f; }
+        @Override public void betterdogs$setSpeedMod(float speed) {}
+        @Override public boolean betterdogs$areStatsRolled() { return false; }
+        @Override public void betterdogs$setStatsRolled(boolean rolled) {}
+        @Override public int betterdogs$getPushWaitTimer() { return 0; }
+        @Override public void betterdogs$setPushWaitTimer(int ticks) {}
+        @Override public net.minecraft.core.BlockPos betterdogs$getPathfindAvoidPos() { return null; }
+        @Override public void betterdogs$setPathfindAvoidPos(net.minecraft.core.BlockPos pos) {}
+        @Override public net.minecraft.world.entity.ai.goal.GoalSelector betterdogs$getGoalSelector() { return null; }
+        @Override public long betterdogs$getSoothedTime() { return 0L; }
+        @Override public void betterdogs$setSoothedTime(long time) {}
+        @Override public net.minecraft.core.BlockPos betterdogs$getSoundLocationTarget() { return null; }
+        @Override public void betterdogs$setSoundLocationTarget(net.minecraft.core.BlockPos pos) {}
+        @Override public int betterdogs$getPassiveOverrideTicks() { return 0; }
+        @Override public void betterdogs$setPassiveOverrideTicks(int ticks) {}
+        @Override public String betterdogs$getNemesisEntityType() { return ""; }
+        @Override public void betterdogs$setNemesisEntityType(String type) {}
+        @Override public long betterdogs$getNemesisExpiryTime() { return 0L; }
+        @Override public void betterdogs$setNemesisExpiryTime(long time) {}
+        @Override public boolean betterdogs$hasFetchedItem() { return false; }
+        @Override public void betterdogs$setHasFetchedItem(boolean fetched) {}
+        @Override public net.minecraft.world.item.ItemStack betterdogs$getFetchedItemStack() { return null; }
+        @Override public void betterdogs$setFetchedItemStack(net.minecraft.world.item.ItemStack stack) {}
+        @Override public int betterdogs$getZoomiesTicks() { return 0; }
+        @Override public void betterdogs$setZoomiesTicks(int ticks) {}
+        @Override public int betterdogs$getHowlingTicks() { return 0; }
+        @Override public void betterdogs$setHowlingTicks(int ticks) {}
     }
 }
