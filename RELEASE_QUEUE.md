@@ -5,6 +5,7 @@ Open this file in your editor and change `[ ]` to `[x]` when you publish a versi
 
 ## 🚀 Published & Backlog Queue
 
+- [ ] **Better Dogs 5.7.34+26.3** - Make Hoover Quirk Rare (~12.3%), Tamed-Only & Toggleable via `bd_hoover_quirk_enabled` / `enableHooverQuirk` (BL-BD-072)
 - [ ] **Better Dogs 5.7.33+26.3** - Null-Safe Blood Feud Target UUID Matching Across Combat & Target Mixins (BL-BD-056)
 - [ ] **Better Dogs 5.7.32+26.3** - Halt Leashed Guard Dog Patrol & Aggro Lunges While Preserving Guard Post & Stationary Watchdog Alarm (BL-BD-048)
 - [ ] **Better Dogs 5.7.31+26.3** - Fix Sitting Dog Chair Boarding & Orphaned `"betterdogs:seat"` Entity Lifecycle (BL-BD-045)

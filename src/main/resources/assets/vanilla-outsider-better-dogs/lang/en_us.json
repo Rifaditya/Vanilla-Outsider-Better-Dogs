@@ -182,6 +182,8 @@
   "config.betterdogs.enableRefuseGroundFood.description": "If true, selective lineages of tamed dogs will refuse food scavenged from the ground.",
   "config.betterdogs.refuseGroundFoodChance": "Ground Food Refusal Chance (%)",
   "config.betterdogs.refuseGroundFoodChance.description": "Percentage chance that a dog born tamed will refuse ground food. Default: 30%.",
+  "config.betterdogs.enableHooverQuirk": "Enable Hoover Quirk",
+  "config.betterdogs.enableHooverQuirk.description": "If true, rare tamed dogs with the Hoover quirk will eagerly eat ground food even at full health.",
   "config.betterdogs.enableFavoriteTreats": "Enable Favorite Treats",
   "config.betterdogs.enableFavoriteTreats.description": "If true, wolves will have a hidden favorite treat that fully heals them and triggers zoomies.",
   "config.betterdogs.enableFavoriteTreats.tooltip": "If true, wolves will have a hidden favorite treat they love.",
@@ -630,5 +632,17 @@
   "gamerule.betterdogs:interceptorOwnerHealthThreshold": "Interceptor Owner Health Threshold (HP)",
   "gamerule.betterdogs:interceptorOwnerHealthThreshold.description": "Owner health threshold in HP (e.g. 10 = 5 hearts) below which dogs will heroically intercept incoming projectiles.",
   "gamerule.betterdogs.interceptorOwnerHealthThreshold": "Interceptor Owner Health Threshold (HP)",
-  "gamerule.betterdogs.interceptorOwnerHealthThreshold.description": "Owner health threshold in HP (e.g. 10 = 5 hearts) below which dogs will heroically intercept incoming projectiles."
+  "gamerule.betterdogs.interceptorOwnerHealthThreshold.description": "Owner health threshold in HP (e.g. 10 = 5 hearts) below which dogs will heroically intercept incoming projectiles.",
+  "gamerule.betterdogs:bd_hoover_quirk_enabled": "Canine Hoover Quirk",
+  "gamerule.betterdogs:bd_hoover_quirk_enabled.description": "If true, rare tamed dogs (~12%) with the Hoover quirk eagerly eat ground food even at full health.",
+  "gamerule.betterdogs.bd_hoover_quirk_enabled": "Canine Hoover Quirk",
+  "gamerule.betterdogs.bd_hoover_quirk_enabled.description": "If true, rare tamed dogs (~12%) with the Hoover quirk eagerly eat ground food even at full health.",
+  "gamerule.betterdogs:bdHooverQuirkEnabled": "Canine Hoover Quirk",
+  "gamerule.betterdogs:bdHooverQuirkEnabled.description": "If true, rare tamed dogs (~12%) with the Hoover quirk eagerly eat ground food even at full health.",
+  "gamerule.betterdogs.bdHooverQuirkEnabled": "Canine Hoover Quirk",
+  "gamerule.betterdogs.bdHooverQuirkEnabled.description": "If true, rare tamed dogs (~12%) with the Hoover quirk eagerly eat ground food even at full health.",
+  "gamerule.betterdogs:hooverQuirkEnabled": "Canine Hoover Quirk",
+  "gamerule.betterdogs:hooverQuirkEnabled.description": "If true, rare tamed dogs (~12%) with the Hoover quirk eagerly eat ground food even at full health.",
+  "gamerule.betterdogs.hooverQuirkEnabled": "Canine Hoover Quirk",
+  "gamerule.betterdogs.hooverQuirkEnabled.description": "If true, rare tamed dogs (~12%) with the Hoover quirk eagerly eat ground food even at full health."
 }

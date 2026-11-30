@@ -42,6 +42,9 @@ public class BetterDogsCommand {
         registerBool("bd_dogs_eat_raw_food", BetterDogsGameRules.BD_DOGS_EAT_RAW_FOOD, true);
         registerBool("bd_dogs_eat_cooked_food", BetterDogsGameRules.BD_DOGS_EAT_COOKED_FOOD, true);
         registerBool("bd_enable_refuse_ground_food", BetterDogsGameRules.BD_ENABLE_REFUSE_GROUND_FOOD, true);
+        registerBool("bd_hoover_quirk_enabled", BetterDogsGameRules.BD_HOOVER_QUIRK_ENABLED, true);
+        registerBool("bdhooverquirkenabled", BetterDogsGameRules.BD_HOOVER_QUIRK_ENABLED, true);
+        registerBool("hooverquirkenabled", BetterDogsGameRules.BD_HOOVER_QUIRK_ENABLED, true);
         registerBool("bd_debugging", BetterDogsGameRules.BD_DEBUGGING, false);
         registerBool("bd_nemesis_system", BetterDogsGameRules.BD_NEMESIS_SYSTEM, true);
         registerBool("bd_favorite_treats", BetterDogsGameRules.BD_FAVORITE_TREATS, true);
@@ -317,7 +320,8 @@ public class BetterDogsCommand {
                 .append(" §7| Scale Range: §a").append(DynamicGameRuleManager.getInt(source.getLevel(), BetterDogsGameRules.BD_WOLF_MIN_SCALE_PERCENT)).append("%-")
                 .append(DynamicGameRuleManager.getInt(source.getLevel(), BetterDogsGameRules.BD_WOLF_MAX_SCALE_PERCENT)).append("%§r")
                 .append(" §7| Genetics: ").append(formatBool(DynamicGameRuleManager.getBoolean(source.getLevel(), BetterDogsGameRules.BD_DOG_GENETICS_ENABLED)))
-                .append(" §7| Autonomous Feeding: ").append(formatBool(DynamicGameRuleManager.getBoolean(source.getLevel(), BetterDogsGameRules.BD_DOGS_EAT_RAW_FOOD)));
+                .append(" §7| Autonomous Feeding: ").append(formatBool(DynamicGameRuleManager.getBoolean(source.getLevel(), BetterDogsGameRules.BD_DOGS_EAT_RAW_FOOD)))
+                .append(" §7| Hoover Quirk: ").append(formatBool(BetterDogsGameRules.isHooverQuirkEnabled(source.getLevel())));
 
         source.sendSuccess(() -> Component.literal(sb.toString()), false);
         source.sendSuccess(BetterDogsSupportFooter::build, false);

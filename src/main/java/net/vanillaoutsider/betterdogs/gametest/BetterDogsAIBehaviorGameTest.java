@@ -54,6 +54,7 @@ import net.vanillaoutsider.betterdogs.util.PackAudienceHelper;
 import net.vanillaoutsider.betterdogs.util.WolfCatchupHelper;
 import net.vanillaoutsider.betterdogs.util.WolfCureHelper;
 import net.vanillaoutsider.betterdogs.util.WolfDamageHandler;
+import net.vanillaoutsider.betterdogs.util.WolfDispositionHelper;
 import net.vanillaoutsider.betterdogs.util.WolfFriendlyFireHelper;
 import net.vanillaoutsider.betterdogs.util.WolfGuardHelper;
 import net.vanillaoutsider.betterdogs.util.WolfSittingPoseHelper;
@@ -1214,6 +1215,103 @@ public class BetterDogsAIBehaviorGameTest {
             }
             if (!knot.isRemoved()) {
                 knot.discard();
+            }
+        }
+
+        helper.succeed();
+    }
+
+    @GameTest
+    public void testHealthyWildWolfDoesNotHooverGroundFood(GameTestHelper helper) {
+        for (int x = 0; x < 6; x++) {
+            for (int z = 0; z < 6; z++) {
+                helper.setBlock(x, 1, z, Blocks.STONE);
+            }
+        }
+
+        Wolf wildWolf = helper.spawn(EntityTypes.WOLF, new BlockPos(2, 2, 2));
+        helper.assertTrue(wildWolf != null, "Wild wolf failed to spawn for Hoover exclusion GameTest");
+        wildWolf.setTame(false, false);
+        wildWolf.setHealth(wildWolf.getMaxHealth());
+        wildWolf.setNoActionTime(100);
+
+        ItemEntity foodEntity = helper.spawnItem(Items.COOKED_BEEF, new BlockPos(4, 2, 2));
+        helper.assertTrue(foodEntity != null, "Cooked beef failed to spawn for Hoover exclusion GameTest");
+
+        try {
+            EatGroundFoodGoal goal = new EatGroundFoodGoal(wildWolf);
+            helper.assertTrue(!goal.canUse(),
+                    "Full-health wild wolf must NEVER activate EatGroundFoodGoal via Hoover quirk");
+        } finally {
+            if (!wildWolf.isRemoved()) {
+                wildWolf.discard();
+            }
+            if (!foodEntity.isRemoved()) {
+                foodEntity.discard();
+            }
+        }
+
+        helper.succeed();
+    }
+
+    @GameTest
+    public void testHooverGameRuleFalseBlocksHealthyTamedHoover(GameTestHelper helper) {
+        for (int x = 0; x < 6; x++) {
+            for (int z = 0; z < 6; z++) {
+                helper.setBlock(x, 1, z, Blocks.STONE);
+            }
+        }
+
+        ServerLevel serverLevel = helper.getLevel();
+        UUID hooverUuid = null;
+        for (int i = 0; i < 10_000; i++) {
+            UUID candidate = new UUID(0x2468ACE013579BDFL + i, 0x1122334455667788L ^ (i * 37L));
+            if (WolfDispositionHelper.isHooverScavenger(candidate, WolfPersonality.AGGRESSIVE)) {
+                hooverUuid = candidate;
+                break;
+            }
+        }
+        helper.assertTrue(hooverUuid != null, "Failed to find deterministic Hoover UUID for AGGRESSIVE personality");
+
+        Wolf wolf = EntityTypes.WOLF.create(serverLevel, EntitySpawnReason.COMMAND);
+        helper.assertTrue(wolf != null, "EntityTypes.WOLF.create returned null for Hoover GameRule GameTest");
+        wolf.setUUID(hooverUuid);
+        BlockPos absWolfPos = helper.absolutePos(new BlockPos(2, 2, 2));
+        wolf.snapTo(absWolfPos.getX() + 0.5, absWolfPos.getY(), absWolfPos.getZ() + 0.5, 0.0f, 0.0f);
+        serverLevel.addFreshEntity(wolf);
+
+        wolf.setTame(true, false);
+        wolf.setOrderedToSit(false);
+        wolf.setInSittingPose(false);
+        wolf.setHealth(wolf.getMaxHealth());
+        wolf.setNoActionTime(100);
+        if (wolf instanceof WolfExtensions ext) {
+            ext.betterdogs$setPersonality(WolfPersonality.AGGRESSIVE);
+        }
+
+        ItemEntity foodEntity = helper.spawnItem(Items.COOKED_BEEF, new BlockPos(4, 2, 2));
+        helper.assertTrue(foodEntity != null, "Cooked beef failed to spawn for Hoover GameRule GameTest");
+
+        try {
+            serverLevel.getGameRules().set(BetterDogsGameRules.BD_HOOVER_QUIRK_ENABLED, true, serverLevel.getServer());
+            serverLevel.getGameRules().set(BetterDogsGameRules.BD_DOGS_EAT_COOKED_FOOD, true, serverLevel.getServer());
+            WolfPersistentData.setRefusesGroundFood(wolf, false);
+
+            EatGroundFoodGoal goalEnabled = new EatGroundFoodGoal(wolf);
+            helper.assertTrue(goalEnabled.canUse(),
+                    "Healthy tamed Hoover dog must activate EatGroundFoodGoal when bd_hoover_quirk_enabled is true");
+
+            serverLevel.getGameRules().set(BetterDogsGameRules.BD_HOOVER_QUIRK_ENABLED, false, serverLevel.getServer());
+            EatGroundFoodGoal goalDisabled = new EatGroundFoodGoal(wolf);
+            helper.assertTrue(!goalDisabled.canUse(),
+                    "Healthy tamed Hoover dog must NOT activate EatGroundFoodGoal when bd_hoover_quirk_enabled is false");
+        } finally {
+            serverLevel.getGameRules().set(BetterDogsGameRules.BD_HOOVER_QUIRK_ENABLED, true, serverLevel.getServer());
+            if (!wolf.isRemoved()) {
+                wolf.discard();
+            }
+            if (!foodEntity.isRemoved()) {
+                foodEntity.discard();
             }
         }
 

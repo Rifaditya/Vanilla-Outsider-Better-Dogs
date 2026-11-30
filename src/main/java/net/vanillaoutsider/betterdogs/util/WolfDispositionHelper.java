@@ -171,36 +171,47 @@ public final class WolfDispositionHelper {
     }
 
     /**
-     * Calculates effective Hoover / ground food scavenging chance % 
-     * (Aggressive: 70%, Normal: 35%, Pacifist: 10% + [-100, +100] offset, clamped 0-100%).
+     * Calculates effective Hoover / ground food scavenging chance %
+     * (Aggressive: 20%, Normal: 12%, Pacifist: 5% + [-10, +10] offset, clamped 0-100%;
+     * weighted overall population incidence ~12.3%).
      */
     public static int getHooverChance(UUID uuid, WolfPersonality personality) {
         WolfPersonality p = personality != null ? personality : WolfPersonality.NORMAL;
         int base = switch (p) {
-            case AGGRESSIVE -> 70;
-            case NORMAL -> 35;
-            case PACIFIST -> 10;
+            case AGGRESSIVE -> 20;
+            case NORMAL -> 12;
+            case PACIFIST -> 5;
         };
-        int offset = getSeededOffset(uuid, SALT_HOOVER, -100, 100);
+        int offset = getSeededOffset(uuid, SALT_HOOVER, -10, 10);
         return Math.max(0, Math.min(100, base + offset));
     }
 
     /**
-     * Evaluates if this dog has the Hoover quirk (eagerly scavenges ground food even at full health).
+     * Evaluates deterministic Hoover quirk eligibility for a given UUID and personality.
      */
-    public static boolean isHooverScavenger(Wolf wolf) {
-        if (wolf == null) {
+    public static boolean isHooverScavenger(UUID uuid, WolfPersonality personality) {
+        if (uuid == null) {
             return false;
         }
-        int hooverChance = getHooverChance(wolf.getUUID(), getPersonality(wolf));
+        int hooverChance = getHooverChance(uuid, personality);
         if (hooverChance <= 0) {
             return false;
         }
         if (hooverChance >= 100) {
             return true;
         }
-        int roll = getSeededRoll(wolf.getUUID(), SALT_HOOVER);
+        int roll = getSeededRoll(uuid, SALT_HOOVER);
         return roll < hooverChance;
+    }
+
+    /**
+     * Evaluates if this dog has the Hoover quirk (tamed-only; eagerly scavenges ground food even at full health).
+     */
+    public static boolean isHooverScavenger(Wolf wolf) {
+        if (wolf == null || !wolf.isTame()) {
+            return false;
+        }
+        return isHooverScavenger(wolf.getUUID(), getPersonality(wolf));
     }
 
     /**

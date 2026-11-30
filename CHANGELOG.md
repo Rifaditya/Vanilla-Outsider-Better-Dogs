@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.7.34+26.3] - 2026-11-30
+
+### Changed
+- **Rare Tamed-Only Hoover Quirk & Toggleable GameRule / Config** (`WolfDispositionHelper`, `EatGroundFoodGoal`, `WolfScavengeHelper`, `BetterDogsGameRules`, `BetterDogsConfig`, `BetterDogsCommand`, `CommandSuggestionsHelper`, `YaclScreenHelper`) (BL-BD-072):
+  - Thank you to `@UnderscoreNash` ([GitHub Issue #15](https://github.com/Rifaditya/Vanilla-Outsider-Better-Dogs/issues/15)) for reporting that full-health dogs were vacuuming up ground food too frequently!
+  - Rebalanced the Hoover quirk (`WolfDispositionHelper.getHooverChance`) from `70%/35%/10%` with `[-100, +100]` offset to rare `20%/12%/5%` (`AGGRESSIVE`/`NORMAL`/`PACIFIST`) with `[-10, +10]` offset (~12.3% weighted population incidence) and restricted Hoover scavenging strictly to tamed dogs (`WolfDispositionHelper.isHooverScavenger`).
+  - Added the `betterdogs:bd_hoover_quirk_enabled` GameRule (with `bdHooverQuirkEnabled` / `hooverQuirkEnabled` aliases), `enableHooverQuirk` config option (default `true`), YACL ModMenu toggle, `/betterdogs` / `/bd` command and `status` integration, and English/Indonesian localization keys. Injured dogs and wild wolves continue to scavenge normally to heal.
+
 ## [5.7.33+26.3] - 2026-11-28
 
 ### Fixed

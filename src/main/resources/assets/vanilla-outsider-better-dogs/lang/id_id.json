@@ -176,6 +176,8 @@
   "config.betterdogs.enableRefuseGroundFood.description": "Jika benar, garis keturunan anjing tertentu akan menolak makanan dari tanah.",
   "config.betterdogs.refuseGroundFoodChance": "Peluang Penolakan Makanan Tanah (%)",
   "config.betterdogs.refuseGroundFoodChance.description": "Persentase peluang anjing lahir jinak menolak makanan tanah. Bawaan: 30%.",
+  "config.betterdogs.enableHooverQuirk": "Aktifkan Sifat Hoover",
+  "config.betterdogs.enableHooverQuirk.description": "Jika benar, sebagian kecil anjing jinak dengan sifat Hoover akan memakan makanan di tanah meskipun darahnya penuh.",
   "config.betterdogs.enableFavoriteTreats": "Aktifkan Camilan Favorit",
   "config.betterdogs.enableFavoriteTreats.description": "Jika benar, serigala akan memiliki camilan favorit tersembunyi yang menyembuhkan penuh dan memicu zoomies.",
   "config.betterdogs.enableFavoriteTreats.tooltip": "Jika benar, serigala akan memiliki camilan favorit tersembunyi.",
@@ -477,5 +479,17 @@
   "gamerule.betterdogs:bd_play_penalty_minutes": "Durasi Penalti Bermain (Menit)",
   "gamerule.betterdogs:bd_play_penalty_minutes.description": "Durasi dalam menit seekor anjing diberi waktu jeda penalti bermain setelah koreksi hierarki kawanan. Default: 10.",
   "gamerule.betterdogs.bd_play_penalty_minutes": "Durasi Penalti Bermain (Menit)",
-  "gamerule.betterdogs.bd_play_penalty_minutes.description": "Durasi dalam menit seekor anjing diberi waktu jeda penalti bermain setelah koreksi hierarki kawanan. Default: 10."
+  "gamerule.betterdogs.bd_play_penalty_minutes.description": "Durasi dalam menit seekor anjing diberi waktu jeda penalti bermain setelah koreksi hierarki kawanan. Default: 10.",
+  "gamerule.betterdogs:bd_hoover_quirk_enabled": "Sifat Hoover Anjing",
+  "gamerule.betterdogs:bd_hoover_quirk_enabled.description": "Jika benar, sebagian kecil anjing jinak (~12%) dengan sifat Hoover akan memakan makanan di tanah meskipun darahnya penuh.",
+  "gamerule.betterdogs.bd_hoover_quirk_enabled": "Sifat Hoover Anjing",
+  "gamerule.betterdogs.bd_hoover_quirk_enabled.description": "Jika benar, sebagian kecil anjing jinak (~12%) dengan sifat Hoover akan memakan makanan di tanah meskipun darahnya penuh.",
+  "gamerule.betterdogs:bdHooverQuirkEnabled": "Sifat Hoover Anjing",
+  "gamerule.betterdogs:bdHooverQuirkEnabled.description": "Jika benar, sebagian kecil anjing jinak (~12%) dengan sifat Hoover akan memakan makanan di tanah meskipun darahnya penuh.",
+  "gamerule.betterdogs.bdHooverQuirkEnabled": "Sifat Hoover Anjing",
+  "gamerule.betterdogs.bdHooverQuirkEnabled.description": "Jika benar, sebagian kecil anjing jinak (~12%) dengan sifat Hoover akan memakan makanan di tanah meskipun darahnya penuh.",
+  "gamerule.betterdogs:hooverQuirkEnabled": "Sifat Hoover Anjing",
+  "gamerule.betterdogs:hooverQuirkEnabled.description": "Jika benar, sebagian kecil anjing jinak (~12%) dengan sifat Hoover akan memakan makanan di tanah meskipun darahnya penuh.",
+  "gamerule.betterdogs.hooverQuirkEnabled": "Sifat Hoover Anjing",
+  "gamerule.betterdogs.hooverQuirkEnabled.description": "Jika benar, sebagian kecil anjing jinak (~12%) dengan sifat Hoover akan memakan makanan di tanah meskipun darahnya penuh."
 }
