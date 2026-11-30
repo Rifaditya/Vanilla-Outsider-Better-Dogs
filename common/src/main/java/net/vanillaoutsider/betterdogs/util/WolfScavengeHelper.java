@@ -100,7 +100,9 @@ public final class WolfScavengeHelper {
             return false;
         }
 
-        if (wolf.getHealth() >= wolf.getMaxHealth() && !isHoover) {
+        boolean effectiveHoover = isHoover && wolf.isTame()
+                && BetterDogsGameRules.isHooverQuirkEnabled(wolf.level());
+        if (wolf.getHealth() >= wolf.getMaxHealth() && !effectiveHoover) {
             return false;
         }
 
@@ -110,7 +112,7 @@ public final class WolfScavengeHelper {
             }
 
             if (WolfPersistentData.refusesGroundFood(wolf) &&
-                    DynamicGameRuleManager.getBoolean(wolf.level(), BetterDogsGameRules.BD_ENABLE_REFUSE_GROUND_FOOD)) {
+                    BetterDogsGameRules.getBoolean(wolf.level(), BetterDogsGameRules.BD_ENABLE_REFUSE_GROUND_FOOD, true)) {
                 return false;
             }
         }

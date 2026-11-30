@@ -75,6 +75,9 @@ class CommandSuiteTest {
         assertTrue(CommandSuggestionsHelper.isBooleanRule("storm_anxiety"));
         assertTrue(CommandSuggestionsHelper.isBooleanRule("bd_friendly_fire_protection"));
         assertTrue(CommandSuggestionsHelper.isBooleanRule("bd_cliff_safety"));
+        assertTrue(CommandSuggestionsHelper.isBooleanRule("bd_hoover_quirk_enabled"));
+        assertTrue(CommandSuggestionsHelper.isBooleanRule("bdHooverQuirkEnabled"));
+        assertTrue(CommandSuggestionsHelper.isBooleanRule("hooverQuirkEnabled"));
 
         assertTrue(CommandSuggestionsHelper.isIntegerRule("bd_horn_command_range"));
         assertTrue(CommandSuggestionsHelper.isIntegerRule("horn_command_range"));
