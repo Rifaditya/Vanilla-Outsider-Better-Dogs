@@ -37,6 +37,7 @@ public class BetterDogsCommand {
         }
         if (!populated
                 || BOOL_MAP.get("bd_storm_anxiety") != BetterDogsGameRules.BD_STORM_ANXIETY
+                || BOOL_MAP.get("bd_hoover_quirk_enabled") != BetterDogsGameRules.BD_HOOVER_QUIRK_ENABLED
                 || INT_MAP.get("bd_interceptor_owner_health_threshold") != BetterDogsGameRules.BD_INTERCEPTOR_OWNER_HEALTH_THRESHOLD) {
             populateRules();
             populated = !BOOL_MAP.isEmpty() && !INT_MAP.isEmpty();
@@ -86,6 +87,9 @@ public class BetterDogsCommand {
         registerBool("ballisticevasionenabled", BetterDogsGameRules.BD_BALLISTIC_EVASION_ENABLED, true);
         registerBool("bd_projectile_intercept", BetterDogsGameRules.BD_PROJECTILE_INTERCEPT, true);
         registerBool("projectileintercept", BetterDogsGameRules.BD_PROJECTILE_INTERCEPT, true);
+        registerBool("bd_hoover_quirk_enabled", BetterDogsGameRules.BD_HOOVER_QUIRK_ENABLED, true);
+        registerBool("bdhooverquirkenabled", BetterDogsGameRules.BD_HOOVER_QUIRK_ENABLED, true);
+        registerBool("hooverquirkenabled", BetterDogsGameRules.BD_HOOVER_QUIRK_ENABLED, true);
 
         registerInt("bd_dog_play_fight_frequency", BetterDogsGameRules.BD_DOG_PLAY_FIGHT_FREQUENCY, 400, 0, 72000);
         registerInt("playfightfrequency", BetterDogsGameRules.BD_DOG_PLAY_FIGHT_FREQUENCY, 400, 0, 72000);
@@ -291,7 +295,8 @@ public class BetterDogsCommand {
                 .append(" §7| Scale Range: §a").append(getSafeInt(rules, BetterDogsGameRules.BD_WOLF_MIN_SCALE_PERCENT, 70)).append("%-")
                 .append(getSafeInt(rules, BetterDogsGameRules.BD_WOLF_MAX_SCALE_PERCENT, 145)).append("%§r")
                 .append(" §7| Genetics: ").append(formatBool(getSafeBool(rules, BetterDogsGameRules.BD_DOG_GENETICS_ENABLED, true)))
-                .append(" §7| Autonomous Feeding: ").append(formatBool(getSafeBool(rules, BetterDogsGameRules.BD_DOGS_EAT_RAW_FOOD, true)));
+                .append(" §7| Autonomous Feeding: ").append(formatBool(getSafeBool(rules, BetterDogsGameRules.BD_DOGS_EAT_RAW_FOOD, true)))
+                .append(" §7| Hoover Quirk: ").append(formatBool(getSafeBool(rules, BetterDogsGameRules.BD_HOOVER_QUIRK_ENABLED, true)));
 
         source.sendSuccess(() -> Component.literal(sb.toString()), false);
         return 1;

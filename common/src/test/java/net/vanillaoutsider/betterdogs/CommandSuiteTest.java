@@ -103,6 +103,12 @@ public class CommandSuiteTest {
         assertTrue(CommandSuggestionsHelper.isBooleanRule("storm_anxiety"));
         assertTrue(CommandSuggestionsHelper.isBooleanRule("bd_friendly_fire_protection"));
         assertTrue(CommandSuggestionsHelper.isBooleanRule("bd_cliff_safety"));
+        assertTrue(CommandSuggestionsHelper.isBooleanRule("bd_hoover_quirk_enabled"));
+        assertTrue(CommandSuggestionsHelper.isBooleanRule("bdHooverQuirkEnabled"));
+        assertTrue(CommandSuggestionsHelper.isBooleanRule("hooverQuirkEnabled"));
+        assertEquals("bd_hoover_quirk_enabled", CommandSuggestionsHelper.normalizeRuleName("bdHooverQuirkEnabled"));
+        assertEquals("bd_hoover_quirk_enabled", CommandSuggestionsHelper.normalizeRuleName("hooverQuirkEnabled"));
+        assertEquals("bd_hoover_quirk_enabled", CommandSuggestionsHelper.normalizeRuleName("betterdogs:bd_hoover_quirk_enabled"));
 
         assertTrue(CommandSuggestionsHelper.isIntegerRule("bd_horn_command_range"));
         assertTrue(CommandSuggestionsHelper.isIntegerRule("horn_command_range"));
@@ -134,6 +140,7 @@ public class CommandSuiteTest {
         assertTrue(CommandSuggestionsHelper.getAllRules().contains("bd_evasion_lateral_impulse"));
         assertTrue(CommandSuggestionsHelper.getAllRules().contains("bd_projectile_intercept"));
         assertTrue(CommandSuggestionsHelper.getAllRules().contains("bd_interceptor_owner_health_threshold"));
+        assertTrue(CommandSuggestionsHelper.getAllRules().contains("bd_hoover_quirk_enabled"));
     }
 
     @Test
@@ -171,6 +178,9 @@ public class CommandSuiteTest {
         assertSame(BetterDogsGameRules.BD_BALLISTIC_EVASION_ENABLED, boolMap.get("ballisticevasionenabled"));
         assertSame(BetterDogsGameRules.BD_PROJECTILE_INTERCEPT, boolMap.get("bd_projectile_intercept"));
         assertSame(BetterDogsGameRules.BD_PROJECTILE_INTERCEPT, boolMap.get("projectileintercept"));
+        assertSame(BetterDogsGameRules.BD_HOOVER_QUIRK_ENABLED, boolMap.get("bd_hoover_quirk_enabled"));
+        assertSame(BetterDogsGameRules.BD_HOOVER_QUIRK_ENABLED, boolMap.get("bdhooverquirkenabled"));
+        assertSame(BetterDogsGameRules.BD_HOOVER_QUIRK_ENABLED, boolMap.get("hooverquirkenabled"));
 
         assertSame(BetterDogsGameRules.BD_MAX_SCALE_DEVIATION, intMap.get("bd_max_scale_deviation"));
         assertSame(BetterDogsGameRules.BD_MAX_SCALE_DEVIATION, intMap.get("maxscaledeviation"));
@@ -258,20 +268,21 @@ public class CommandSuiteTest {
         List<String> messages = new ArrayList<>();
         CommandSourceStack opSource = createSourceStack(createStubServer(liveRules), 2, messages);
 
-        // 1. /betterdogs status and /bd status succeed with genetics enabled
+        // 1. /betterdogs status and /bd status succeed with genetics and hoover quirk enabled
         assertEquals(1, dispatcher.execute("betterdogs status", opSource));
-        assertTrue(messages.stream().anyMatch(m -> m.contains("Genetics:") && m.contains("Enabled")));
+        assertTrue(messages.stream().anyMatch(m -> m.contains("Genetics:") && m.contains("Hoover Quirk:") && m.contains("Enabled")));
         messages.clear();
         assertEquals(1, dispatcher.execute("bd status", opSource));
         assertFalse(messages.isEmpty());
 
-        // 2. Dual polarity get/set across all 5 newly registered boolean rules + alias
+        // 2. Dual polarity get/set across all 6 boolean rules + alias
         String[][] boolRules = {
                 {"bd_dog_genetics_enabled", "dogGeneticsEnabled"},
                 {"bd_personality_archetypes_enabled", "personalityArchetypesEnabled"},
                 {"bd_canine_explosive_reflex_enabled", "canineExplosiveReflexEnabled"},
                 {"bd_ballistic_evasion_enabled", "ballisticEvasionEnabled"},
-                {"bd_projectile_intercept", "projectileIntercept"}
+                {"bd_projectile_intercept", "projectileIntercept"},
+                {"bd_hoover_quirk_enabled", "bdHooverQuirkEnabled"}
         };
         for (String[] pair : boolRules) {
             String canonical = pair[0];

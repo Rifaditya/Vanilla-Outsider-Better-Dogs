@@ -1,5 +1,15 @@
 # Changelog - Vanilla Outsider: Better Dogs (MC 1.21.1)
 
+## [1.7.33+1.21.1] - 2026-11-30
+
+### Fixed
+- **Hoover Ground-Food Quirk Rebalance, Tamed-Only Gate & GameRule Toggle** (`WolfDispositionHelper`, `EatGroundFoodGoal`, `BetterDogsGameRules`, `BetterDogsConfig`, `BetterDogsCommand`, `CommandSuggestionsHelper`, `YaclScreenHelper`, `en_us`/`id_id` lang) (BL-BD-072) *(Reported by @UnderscoreNash on GitHub Issue #15)*:
+  - Special thanks to `@UnderscoreNash` on GitHub Issue #15 for reporting full-health wolves eating dropped meat off the ground!
+  - Narrowed `WolfDispositionHelper.getHooverChance` to `Aggressive: 20%`, `Normal: 12%`, `Pacifist: 5%` with a `[-10, +10]` UUID-seeded offset (clamped `[0, 100]`), bringing the weighted Hoover quirk incidence down to a rare `~12.34%` (verified across 10,000 UUIDs in `[8%, 17%]`).
+  - Added `WolfDispositionHelper.isHooverScavenger(UUID, WolfPersonality)` and strictly gated `isHooverScavenger(Wolf)` on `wolf != null && wolf.isTame()` so wild wolves only scavenge ground food when injured.
+  - Added `BD_HOOVER_QUIRK_ENABLED` (`betterdogs:bd_hoover_quirk_enabled`, default `true`, with `bdHooverQuirkEnabled` / `hooverQuirkEnabled` aliases), `BetterDogsGameRules.isHooverQuirkEnabled(Level)`, `BetterDogsConfig.enableHooverQuirk` (`getEnableHooverQuirk()`), `/betterdogs` (`get`/`set`/`reset`/`status`) integration, optional YACL toggle, and `en_us`/`id_id` translations.
+  - Updated `EatGroundFoodGoal.canUse()` and `canContinueToUse()` to gate Hoover scavenging on `BetterDogsGameRules.isHooverQuirkEnabled(level) && WolfDispositionHelper.isHooverScavenger(this.wolf)` while keeping hurt-wolf scavenging and sitting-dog guards intact.
+
 ## [1.7.32+1.21.1] - 2026-11-29
 
 ### Fixed

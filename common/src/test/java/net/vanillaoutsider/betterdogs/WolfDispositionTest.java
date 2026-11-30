@@ -1,13 +1,40 @@
 // Copyright (C) 2026 Dasik (Rifaditya) | GNU GPLv3
 package net.vanillaoutsider.betterdogs;
 
+import java.lang.reflect.Field;
 import java.util.UUID;
+import net.minecraft.SharedConstants;
+import net.minecraft.server.Bootstrap;
+import net.minecraft.world.entity.animal.Wolf;
 import net.vanillaoutsider.betterdogs.util.WolfDispositionHelper;
 import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import sun.misc.Unsafe;
 
 public class WolfDispositionTest {
+
+    private static final Unsafe UNSAFE = initUnsafe();
+
+    private static Unsafe initUnsafe() {
+        try {
+            Field f = Unsafe.class.getDeclaredField("theUnsafe");
+            f.setAccessible(true);
+            return (Unsafe) f.get(null);
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException("Failed to initialize Unsafe", e);
+        }
+    }
+
+    @BeforeAll
+    public static void setupMinecraftBootstrap() {
+        try {
+            SharedConstants.tryDetectVersion();
+            Bootstrap.bootStrap();
+        } catch (Throwable ignored) {
+        }
+    }
 
     @Test
     @DisplayName("Verify Deterministic Seed Calculation for Wolf Disposition")
@@ -98,6 +125,85 @@ public class WolfDispositionTest {
         }
         Assertions.assertTrue(playfulCount >= 330 && playfulCount <= 470,
                 "Adult playful trait roll should center around 40% (observed: " + playfulCount + "/" + trials + ")");
+    }
+
+    @Test
+    @DisplayName("Verify Weighted 10,000-UUID Hoover Distribution and Tight Personality Bounds (BL-BD-072)")
+    public void testHooverRareWeightedDistributionAndBounds() {
+        int trials = 10_000;
+        int hooverCount = 0;
+
+        for (int i = 0; i < trials; i++) {
+            UUID uuid = new UUID(0x9E3779B97F4A7C15L * (i + 1L), 0xBF58476D1CE4E5B9L * (i + 7L));
+
+            int aggro = WolfDispositionHelper.getHooverChance(uuid, WolfPersonality.AGGRESSIVE);
+            int normal = WolfDispositionHelper.getHooverChance(uuid, WolfPersonality.NORMAL);
+            int paci = WolfDispositionHelper.getHooverChance(uuid, WolfPersonality.PACIFIST);
+
+            Assertions.assertTrue(aggro >= 10 && aggro <= 30, "Aggressive hoover chance must be in [10, 30], got " + aggro);
+            Assertions.assertTrue(normal >= 2 && normal <= 22, "Normal hoover chance must be in [2, 22], got " + normal);
+            Assertions.assertTrue(paci >= 0 && paci <= 15, "Pacifist hoover chance must be in [0, 15], got " + paci);
+
+            // Spawn weight distribution: 20% Aggressive, 60% Normal, 20% Pacifist
+            int bucket = i % 5;
+            WolfPersonality personality = bucket == 0
+                    ? WolfPersonality.AGGRESSIVE
+                    : (bucket == 1 ? WolfPersonality.PACIFIST : WolfPersonality.NORMAL);
+
+            if (WolfDispositionHelper.isHooverScavenger(uuid, personality)) {
+                hooverCount++;
+            }
+        }
+
+        double rate = (double) hooverCount / trials;
+        Assertions.assertTrue(rate >= 0.08 && rate <= 0.17,
+                "Weighted Hoover population rate must fall in [0.08, 0.17], observed " + rate + " (" + hooverCount + "/" + trials + ")");
+        Assertions.assertFalse(WolfDispositionHelper.isHooverScavenger((UUID) null, WolfPersonality.AGGRESSIVE));
+    }
+
+    @Test
+    @DisplayName("Verify isHooverScavenger(Wolf) Strictly Requires Tamed Wolf (BL-BD-072)")
+    public void testHooverScavengerRequiresTamedWolf() throws Exception {
+        UUID hooverUuid = null;
+        for (long i = 1; i < 10_000; i++) {
+            UUID candidate = new UUID(i * 0x517cc1b727220a95L, i * 0x94d049bb133111ebL);
+            if (WolfDispositionHelper.isHooverScavenger(candidate, WolfPersonality.NORMAL)) {
+                hooverUuid = candidate;
+                break;
+            }
+        }
+        Assertions.assertNotNull(hooverUuid, "Expected to find a deterministic Hoover-qualifying UUID");
+
+        StubHooverWolf wildWolf = (StubHooverWolf) UNSAFE.allocateInstance(StubHooverWolf.class);
+        wildWolf.stubUuid = hooverUuid;
+        wildWolf.stubTame = false;
+        Assertions.assertFalse(WolfDispositionHelper.isHooverScavenger(wildWolf),
+                "Wild wolf must never qualify as Hoover even with a Hoover-rolling UUID");
+
+        StubHooverWolf tamedWolf = (StubHooverWolf) UNSAFE.allocateInstance(StubHooverWolf.class);
+        tamedWolf.stubUuid = hooverUuid;
+        tamedWolf.stubTame = true;
+        Assertions.assertTrue(WolfDispositionHelper.isHooverScavenger(tamedWolf),
+                "Tamed wolf with Hoover-rolling UUID must qualify as Hoover");
+    }
+
+    private static final class StubHooverWolf extends Wolf {
+        UUID stubUuid;
+        boolean stubTame;
+
+        private StubHooverWolf() {
+            super(null, null);
+        }
+
+        @Override
+        public UUID getUUID() {
+            return this.stubUuid;
+        }
+
+        @Override
+        public boolean isTame() {
+            return this.stubTame;
+        }
     }
 }
 

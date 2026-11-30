@@ -5,6 +5,7 @@ Open this file in your editor and change `[ ]` to `[x]` when you publish a versi
 
 ## 🚀 Published & Backlog Queue
 
+- [ ] **Better Dogs 1.7.33+1.21.1** [Fabric + NeoForge] - Make Hoover Ground-Food Quirk Rare, Tamed-Only & GameRule-Toggleable (BL-BD-072)
 - [ ] **Better Dogs 1.7.32+1.21.1** [Fabric + NeoForge] - Null-Safe Blood Feud Target UUID Matching & Mixin Accessor Guards (BL-BD-056)
 - [ ] **Better Dogs 1.7.31+1.21.1** [Fabric + NeoForge] - Guard Mode Patrol & Aggressive Target Leash Enforcement (BL-BD-048)
 - [ ] **Better Dogs 1.7.30+1.21.1** [Fabric + NeoForge] - Fix Orphaned Invisible Interaction Seat Entities & Sitting Dogs Boarding Failure (BL-BD-045)
