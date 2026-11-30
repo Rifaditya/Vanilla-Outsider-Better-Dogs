@@ -28,5 +28,8 @@ public class BetterDogsGameRulesTest {
         assertEquals(10, BetterDogsGameRules.getInterceptorOwnerHealthThreshold(null), "Default for interceptorOwnerHealthThreshold should be 10");
         assertTrue(BetterDogsGameRules.getBoolean(null, BetterDogsGameRules.BD_PROJECTILE_INTERCEPT, true));
         assertEquals(10, BetterDogsGameRules.getInt(null, BetterDogsGameRules.BD_INTERCEPTOR_OWNER_HEALTH_THRESHOLD, 10));
+
+        assertTrue(BetterDogsGameRules.isHooverQuirkEnabled(null), "Default for bdHooverQuirkEnabled should be true");
+        assertTrue(BetterDogsGameRules.getBoolean(null, BetterDogsGameRules.BD_HOOVER_QUIRK_ENABLED, true));
     }
 }

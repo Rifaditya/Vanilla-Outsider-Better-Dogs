@@ -58,6 +58,7 @@ public class BetterDogsConfig {
     public boolean enableDogsEatCookedGroundFood = true;
     public boolean enableRefuseGroundFood = true;
     public int refuseGroundFoodChance = 30;
+    public boolean enableHooverQuirk = true;
     public boolean enableFavoriteTreats = true;
     public boolean enableHornCommands = true;
     public boolean dogPlayChoreographyEnabled = true;
@@ -241,6 +242,7 @@ public class BetterDogsConfig {
     public boolean getEnableDogsEatCookedGroundFood() { return enableDogsEatCookedGroundFood; }
     public boolean getEnableRefuseGroundFood() { return enableRefuseGroundFood; }
     public int getRefuseGroundFoodChance() { return refuseGroundFoodChance; }
+    public boolean getEnableHooverQuirk() { return enableHooverQuirk; }
     public boolean getEnableFavoriteTreats() { return enableFavoriteTreats; }
     public boolean getDogPlayChoreographyEnabled() { return dogPlayChoreographyEnabled; }
     public int getPlayChoreographyFrequency() { return playChoreographyFrequency; }

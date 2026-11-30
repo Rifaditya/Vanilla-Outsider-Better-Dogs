@@ -69,6 +69,9 @@ public class CommandSuiteTest {
         assertTrue(CommandSuggestionsHelper.isBooleanRule("storm_anxiety"));
         assertTrue(CommandSuggestionsHelper.isBooleanRule("bd_friendly_fire_protection"));
         assertTrue(CommandSuggestionsHelper.isBooleanRule("bd_cliff_safety"));
+        assertTrue(CommandSuggestionsHelper.isBooleanRule("bd_hoover_quirk_enabled"));
+        assertTrue(CommandSuggestionsHelper.isBooleanRule("bdhooverquirkenabled"));
+        assertTrue(CommandSuggestionsHelper.isBooleanRule("hooverquirkenabled"));
 
         assertTrue(CommandSuggestionsHelper.isIntegerRule("bd_horn_command_range"));
         assertTrue(CommandSuggestionsHelper.isIntegerRule("horn_command_range"));
@@ -88,5 +91,6 @@ public class CommandSuiteTest {
         assertTrue(CommandSuggestionsHelper.getAllRules().contains("bd_wolf_litter_max_size"));
         assertTrue(CommandSuggestionsHelper.getAllRules().contains("bd_dog_play_fighting"));
         assertTrue(CommandSuggestionsHelper.getAllRules().contains("bd_play_penalty_minutes"));
+        assertTrue(CommandSuggestionsHelper.getAllRules().contains("bd_hoover_quirk_enabled"));
     }
 }

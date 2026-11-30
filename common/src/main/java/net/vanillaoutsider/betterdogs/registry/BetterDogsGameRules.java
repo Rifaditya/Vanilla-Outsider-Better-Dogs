@@ -26,6 +26,7 @@ public class BetterDogsGameRules {
     public static GameRule<Boolean> BD_DOGS_EAT_COOKED_FOOD;
     public static GameRule<Boolean> BD_ENABLE_REFUSE_GROUND_FOOD;
     public static GameRule<Integer> BD_REFUSE_GROUND_FOOD_CHANCE;
+    public static GameRule<Boolean> BD_HOOVER_QUIRK_ENABLED;
     public static GameRule<Boolean> BD_DEBUGGING;
     public static GameRule<Boolean> BD_NEMESIS_SYSTEM;
     public static GameRule<Integer> BD_NEMESIS_DURATION_DAYS;
@@ -180,6 +181,8 @@ public class BetterDogsGameRules {
     }
 
     public static void init() {
+        BetterDogsConfig config = BetterDogsConfig.get();
+
         // General
         BD_STORM_ANXIETY = registerBoolean("vanilla-outsider-better-dogs:bd_storm_anxiety", BETTER_DOGS, true);
         BD_ACTIONBAR_FEEDBACK = registerBoolean("vanilla-outsider-better-dogs:bd_actionbar_feedback", BETTER_DOGS, false);
@@ -191,6 +194,11 @@ public class BetterDogsGameRules {
         BD_DOGS_EAT_COOKED_FOOD = registerBoolean("vanilla-outsider-better-dogs:bd_dogs_eat_cooked_food", BETTER_DOGS, true);
         BD_ENABLE_REFUSE_GROUND_FOOD = registerBoolean("vanilla-outsider-better-dogs:bd_enable_refuse_ground_food", BETTER_DOGS, true);
         BD_REFUSE_GROUND_FOOD_CHANCE = registerInteger("vanilla-outsider-better-dogs:bd_refuse_ground_food_chance", BETTER_DOGS, 30);
+        BD_HOOVER_QUIRK_ENABLED = registerBoolean("betterdogs:bd_hoover_quirk_enabled", BETTER_DOGS,
+                config != null ? config.getEnableHooverQuirk() : true);
+        DynamicGameRuleManager.getDynamicRules().put("betterdogs:bd_hoover_quirk_enabled", BD_HOOVER_QUIRK_ENABLED);
+        DynamicGameRuleManager.getDynamicRules().put("betterdogs:bdHooverQuirkEnabled", BD_HOOVER_QUIRK_ENABLED);
+        DynamicGameRuleManager.getDynamicRules().put("betterdogs:hooverQuirkEnabled", BD_HOOVER_QUIRK_ENABLED);
         BD_DEBUGGING = registerBoolean("vanilla-outsider-better-dogs:bd_debugging", BETTER_DOGS, false);
         BD_NEMESIS_SYSTEM = registerBoolean("vanilla-outsider-better-dogs:bd_nemesis_system", BETTER_DOGS, true);
         BD_NEMESIS_DURATION_DAYS = registerInteger("vanilla-outsider-better-dogs:bd_nemesis_duration_days", BETTER_DOGS, 3);
@@ -214,7 +222,6 @@ public class BetterDogsGameRules {
         BD_TAMED_PACK_SPREAD_MAX = registerInteger("vanilla-outsider-better-dogs:bd_tamed_pack_spread_max", BETTER_DOGS, 50);
 
         // Social / Play Sparring
-        BetterDogsConfig config = BetterDogsConfig.get();
         BD_DOG_PLAY_FIGHTING = registerBoolean("vanilla-outsider-better-dogs:bd_dog_play_fighting", BETTER_DOGS, true);
         BD_DOG_PLAY_FIGHT_FREQUENCY = DynamicGameRuleManager.integerRule("betterdogs:bd_dog_play_fight_frequency", BETTER_DOGS,
                 config != null ? config.getPlayFightFrequency() : 400)
@@ -403,6 +410,10 @@ public class BetterDogsGameRules {
 
     public static boolean isHornCommandsEnabled(Level level) {
         return getBoolean(level, BD_HORN_COMMANDS_ENABLED, true);
+    }
+
+    public static boolean isHooverQuirkEnabled(Level level) {
+        return getBoolean(level, BD_HOOVER_QUIRK_ENABLED, true);
     }
 
     public static boolean isFetchEnabled(Level level) {

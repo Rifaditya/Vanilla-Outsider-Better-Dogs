@@ -9,6 +9,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.vanillaoutsider.betterdogs.WolfExtensions;
+import net.vanillaoutsider.betterdogs.registry.BetterDogsGameRules;
 import net.vanillaoutsider.betterdogs.util.DogFoodHelper;
 import net.vanillaoutsider.betterdogs.util.DogTreatHelper;
 import net.vanillaoutsider.betterdogs.util.WolfAdvancementHelper;
@@ -45,8 +46,14 @@ public class EatGroundFoodGoal extends Goal {
             return false;
         }
 
+        Level level = this.wolf.level();
+        if (level == null) {
+            return false;
+        }
+
         boolean isHurt = this.wolf.getHealth() < this.wolf.getMaxHealth();
-        boolean isHoover = WolfDispositionHelper.isHooverScavenger(this.wolf);
+        boolean isHoover = BetterDogsGameRules.isHooverQuirkEnabled(level)
+                && WolfDispositionHelper.isHooverScavenger(this.wolf);
 
         if (!isHurt && (!isHoover || this.digestionCooldown > 0)) {
             return false;
@@ -56,11 +63,6 @@ public class EatGroundFoodGoal extends Goal {
             return false;
         }
         this.searchCooldown = 20;
-
-        Level level = this.wolf.level();
-        if (level == null) {
-            return false;
-        }
 
         List<ItemEntity> items = level.getEntitiesOfClass(ItemEntity.class, this.wolf.getBoundingBox().inflate(10.0),
                 item -> item.isAlive() && DogFoodHelper.isEdibleDogFood(level, item.getItem()) && !DogTreatHelper.shouldRefuseFood(this.wolf, item.getItem()));
@@ -79,7 +81,9 @@ public class EatGroundFoodGoal extends Goal {
         if (this.targetItem == null || !this.targetItem.isAlive() || this.wolf.isOrderedToSit()) {
             return false;
         }
-        if (this.wolf.getHealth() >= this.wolf.getMaxHealth() && !WolfDispositionHelper.isHooverScavenger(this.wolf)) {
+        boolean isHoover = BetterDogsGameRules.isHooverQuirkEnabled(this.wolf.level())
+                && WolfDispositionHelper.isHooverScavenger(this.wolf);
+        if (this.wolf.getHealth() >= this.wolf.getMaxHealth() && !isHoover) {
             return false;
         }
         return true;
