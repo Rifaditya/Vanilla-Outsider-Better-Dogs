@@ -1,5 +1,16 @@
 # Changelog - Vanilla Outsider: Better Dogs (MC 1.20.1)
 
+## [1.7.34+1.20.1] - 2026-11-30
+
+### Fixed
+- **Hoover Ground-Food Quirk Rebalance, Tamed-Only Ownership Gate & GameRule Toggle** (`WolfDispositionHelper`, `EatGroundFoodGoal`, `BetterDogsGameRules`, `BetterDogsConfig`, `BetterDogsCommand`, `CommandSuggestionsHelper`, `YaclScreenHelper`) (BL-BD-072) *(Reported by @UnderscoreNash on GitHub Issue #15)*:
+  - Special thanks to `@UnderscoreNash` for reporting healthy wolves eating dropped meat off the ground on GitHub Issue #15!
+  - Narrowed `WolfDispositionHelper.getHooverChance` from `70/35/10 + [-100, +100]` (~30–60% incidence) down to `20/12/5 + [-10, +10]` clamped `[0, 100]` (~12.34% weighted tamed population rate) and added `isHooverScavenger(UUID, WolfPersonality)`.
+  - Gated `WolfDispositionHelper.isHooverScavenger(Wolf)` strictly to tamed dogs (`wolf == null || !wolf.isTame()` returns `false`), ensuring healthy wild wolves only scavenge when injured.
+  - Registered `BD_HOOVER_QUIRK_ENABLED` (`betterdogs:bd_hoover_quirk_enabled`, aliases `betterdogs:bdHooverQuirkEnabled` / `betterdogs:hooverQuirkEnabled`, default `true`) in `BetterDogsGameRules` with `isHooverQuirkEnabled(Level)`, and gated `EatGroundFoodGoal.canUse()` / `canContinueToUse()` on `BetterDogsGameRules.isHooverQuirkEnabled(level) && WolfDispositionHelper.isHooverScavenger(this.wolf)` using `getCommandSenderWorld()` while keeping hurt-wolf scavenging intact.
+  - Wired `enableHooverQuirk` across `BetterDogsConfig`, `vanilla-outsider-better-dogs.json`, `/betterdogs` & `/bd` (`get`/`set`/`reset`/`status`), `YaclScreenHelper`, and all 4 `en_us`/`id_id` translation files (`assets/betterdogs/lang` and `assets/vanilla-outsider-better-dogs/lang`).
+  - Expanded `WolfDispositionTest`, `GroundFeedingTest`, `BetterDogsGameRulesTest` (`124 -> 125` keys), and `CommandSuiteTest` covering 10,000-UUID statistical bounds `[8%, 17%]`, wild-vs-tamed gating, dual-polarity `EatGroundFoodGoal` + `GameRules` behavior, and Brigadier command parity.
+
 ## [1.7.33+1.20.1] - 2026-11-29
 
 ### Fixed

@@ -10,6 +10,7 @@
   "enableFriendlyFireProtection": true,
   "enableDogsEatRawGroundFood": true,
   "enableDogsEatCookedGroundFood": true,
+  "enableHooverQuirk": true,
   "aggressiveHealthBonus": -10.0,
   "aggressiveSpeedModifier": 0.15,
   "aggressiveDetectionRange": 20.0,

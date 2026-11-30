@@ -108,6 +108,9 @@ public class BetterDogsGameRules {
     public static GameRules.Key<GameRules.BooleanValue> BD_PROJECTILE_INTERCEPT;
     public static GameRules.Key<GameRules.IntegerValue> BD_INTERCEPTOR_OWNER_HEALTH_THRESHOLD;
 
+    // Hoover Ground-Food Quirk (BL-BD-072)
+    public static GameRules.Key<GameRules.BooleanValue> BD_HOOVER_QUIRK_ENABLED;
+
     // Territorial
     public static GameRules.Key<GameRules.BooleanValue> BD_TERRITORIAL_RIVALRY;
     public static GameRules.Key<GameRules.IntegerValue> BD_TERR_AA_WAR;
@@ -375,6 +378,14 @@ public class BetterDogsGameRules {
         registerDynamicAlias("betterdogs:bd_interceptor_owner_health_threshold", BD_INTERCEPTOR_OWNER_HEALTH_THRESHOLD);
         registerDynamicAlias("betterdogs:projectileIntercept", BD_PROJECTILE_INTERCEPT);
         registerDynamicAlias("betterdogs:interceptorOwnerHealthThreshold", BD_INTERCEPTOR_OWNER_HEALTH_THRESHOLD);
+
+        // Hoover Ground-Food Quirk (BL-BD-072)
+        BD_HOOVER_QUIRK_ENABLED = Services.GAMERULES.registerBoolean("betterdogs:bd_hoover_quirk_enabled", GameRules.Category.MISC,
+                config != null ? config.getEnableHooverQuirk() : true);
+
+        registerDynamicAlias("betterdogs:bd_hoover_quirk_enabled", BD_HOOVER_QUIRK_ENABLED);
+        registerDynamicAlias("betterdogs:bdHooverQuirkEnabled", BD_HOOVER_QUIRK_ENABLED);
+        registerDynamicAlias("betterdogs:hooverQuirkEnabled", BD_HOOVER_QUIRK_ENABLED);
     }
 
     private static void registerDynamicAlias(String name, GameRules.Key<?> key) {
@@ -481,6 +492,10 @@ public class BetterDogsGameRules {
 
     public static int getZoomiesDurationTicks(Level level) {
         return getInt(level, BD_ZOOMIES_DURATION_TICKS, 160);
+    }
+
+    public static boolean isHooverQuirkEnabled(Level level) {
+        return getBoolean(level, BD_HOOVER_QUIRK_ENABLED, true);
     }
 
     public static boolean getBoolean(Level level, GameRules.Key<GameRules.BooleanValue> key, boolean fallback) {

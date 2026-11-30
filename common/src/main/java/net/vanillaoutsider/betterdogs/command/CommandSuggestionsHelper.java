@@ -38,7 +38,9 @@ public class CommandSuggestionsHelper {
             Map.entry("evasionreactionticks", "bd_evasion_reaction_ticks"),
             Map.entry("evasionlateralimpulse", "bd_evasion_lateral_impulse"),
             Map.entry("projectileintercept", "bd_projectile_intercept"),
-            Map.entry("interceptorownerhealththreshold", "bd_interceptor_owner_health_threshold")
+            Map.entry("interceptorownerhealththreshold", "bd_interceptor_owner_health_threshold"),
+            Map.entry("bdhooverquirkenabled", "bd_hoover_quirk_enabled"),
+            Map.entry("hooverquirkenabled", "bd_hoover_quirk_enabled")
     );
 
     private static final Set<String> BOOLEAN_RULES = new LinkedHashSet<>(Arrays.asList(
@@ -76,7 +78,8 @@ public class CommandSuggestionsHelper {
             "bd_ballistic_evasion_enabled",
             "ballisticevasionenabled",
             "bd_projectile_intercept",
-            "projectileintercept"
+            "projectileintercept",
+            "bd_hoover_quirk_enabled"
     ));
 
 

@@ -73,10 +73,13 @@ public class BetterDogsGameRulesTest {
         assertEquals(10, BetterDogsGameRules.getInterceptorOwnerHealthThreshold(null), "Default for interceptorOwnerHealthThreshold should be 10");
         assertTrue(BetterDogsGameRules.getBoolean(null, BetterDogsGameRules.BD_PROJECTILE_INTERCEPT, true));
         assertEquals(10, BetterDogsGameRules.getInt(null, BetterDogsGameRules.BD_INTERCEPTOR_OWNER_HEALTH_THRESHOLD, 10));
+
+        assertTrue(BetterDogsGameRules.isHooverQuirkEnabled(null), "Default for bdHooverQuirkEnabled should be true");
+        assertTrue(BetterDogsGameRules.getBoolean(null, BetterDogsGameRules.BD_HOOVER_QUIRK_ENABLED, true));
     }
 
     @Test
-    public void testAll124DeclaredGameRuleKeysNonNullAfterInit() throws Exception {
+    public void testAll125DeclaredGameRuleKeysNonNullAfterInit() throws Exception {
         BetterDogsGameRules.init();
 
         List<Field> keyFields = new ArrayList<>();
@@ -91,8 +94,8 @@ public class BetterDogsGameRulesTest {
             }
         }
 
-        assertEquals(124, keyFields.size(), "Expected exactly 124 public static GameRules.Key fields");
-        assertTrue(nullFields.isEmpty(), "All 124 GameRules.Key fields must be non-null after init(); nulls: " + nullFields);
+        assertEquals(125, keyFields.size(), "Expected exactly 125 public static GameRules.Key fields");
+        assertTrue(nullFields.isEmpty(), "All 125 GameRules.Key fields must be non-null after init(); nulls: " + nullFields);
     }
 
     @Test
@@ -124,8 +127,11 @@ public class BetterDogsGameRulesTest {
         expectedAliases.put("betterdogs:projectileIntercept", BetterDogsGameRules.BD_PROJECTILE_INTERCEPT);
         expectedAliases.put("betterdogs:bd_interceptor_owner_health_threshold", BetterDogsGameRules.BD_INTERCEPTOR_OWNER_HEALTH_THRESHOLD);
         expectedAliases.put("betterdogs:interceptorOwnerHealthThreshold", BetterDogsGameRules.BD_INTERCEPTOR_OWNER_HEALTH_THRESHOLD);
+        expectedAliases.put("betterdogs:bd_hoover_quirk_enabled", BetterDogsGameRules.BD_HOOVER_QUIRK_ENABLED);
+        expectedAliases.put("betterdogs:bdHooverQuirkEnabled", BetterDogsGameRules.BD_HOOVER_QUIRK_ENABLED);
+        expectedAliases.put("betterdogs:hooverQuirkEnabled", BetterDogsGameRules.BD_HOOVER_QUIRK_ENABLED);
 
-        assertEquals(24, expectedAliases.size());
+        assertEquals(27, expectedAliases.size());
         for (Map.Entry<String, GameRules.Key<?>> entry : expectedAliases.entrySet()) {
             assertNotNull(entry.getValue(), "Expected key for alias " + entry.getKey() + " must be non-null");
             assertSame(entry.getValue(), dynamicRules.get(entry.getKey()),
@@ -158,31 +164,35 @@ public class BetterDogsGameRulesTest {
 
         StubServerLevel serverLevel = createStubServerLevel(stubRules);
 
-        // False polarity overrides across all 5 boolean rules
+        // False polarity overrides across all 6 boolean rules
         boolOverrides.put(BetterDogsGameRules.BD_DOG_GENETICS_ENABLED, false);
         boolOverrides.put(BetterDogsGameRules.BD_ARCHETYPES_ENABLED, false);
         boolOverrides.put(BetterDogsGameRules.BD_CANINE_EXPLOSIVE_REFLEX_ENABLED, false);
         boolOverrides.put(BetterDogsGameRules.BD_BALLISTIC_EVASION_ENABLED, false);
         boolOverrides.put(BetterDogsGameRules.BD_PROJECTILE_INTERCEPT, false);
+        boolOverrides.put(BetterDogsGameRules.BD_HOOVER_QUIRK_ENABLED, false);
 
         assertFalse(BetterDogsGameRules.isDogGeneticsEnabled(serverLevel));
         assertFalse(BetterDogsGameRules.isArchetypesEnabled(serverLevel));
         assertFalse(BetterDogsGameRules.isCanineExplosiveReflexEnabled(serverLevel));
         assertFalse(BetterDogsGameRules.isBallisticEvasionEnabled(serverLevel));
         assertFalse(BetterDogsGameRules.isProjectileInterceptEnabled(serverLevel));
+        assertFalse(BetterDogsGameRules.isHooverQuirkEnabled(serverLevel));
 
-        // True polarity overrides across all 5 boolean rules
+        // True polarity overrides across all 6 boolean rules
         boolOverrides.put(BetterDogsGameRules.BD_DOG_GENETICS_ENABLED, true);
         boolOverrides.put(BetterDogsGameRules.BD_ARCHETYPES_ENABLED, true);
         boolOverrides.put(BetterDogsGameRules.BD_CANINE_EXPLOSIVE_REFLEX_ENABLED, true);
         boolOverrides.put(BetterDogsGameRules.BD_BALLISTIC_EVASION_ENABLED, true);
         boolOverrides.put(BetterDogsGameRules.BD_PROJECTILE_INTERCEPT, true);
+        boolOverrides.put(BetterDogsGameRules.BD_HOOVER_QUIRK_ENABLED, true);
 
         assertTrue(BetterDogsGameRules.isDogGeneticsEnabled(serverLevel));
         assertTrue(BetterDogsGameRules.isArchetypesEnabled(serverLevel));
         assertTrue(BetterDogsGameRules.isCanineExplosiveReflexEnabled(serverLevel));
         assertTrue(BetterDogsGameRules.isBallisticEvasionEnabled(serverLevel));
         assertTrue(BetterDogsGameRules.isProjectileInterceptEnabled(serverLevel));
+        assertTrue(BetterDogsGameRules.isHooverQuirkEnabled(serverLevel));
 
         // Non-default integer overrides across all 7 integer rules
         intOverrides.put(BetterDogsGameRules.BD_MAX_SCALE_DEVIATION, 75);
@@ -236,7 +246,8 @@ public class BetterDogsGameRulesTest {
                 "betterdogs:bd_evasion_reaction_ticks", "betterdogs:evasionReactionTicks",
                 "betterdogs:bd_evasion_lateral_impulse", "betterdogs:evasionLateralImpulse",
                 "betterdogs:bd_projectile_intercept", "betterdogs:projectileIntercept",
-                "betterdogs:bd_interceptor_owner_health_threshold", "betterdogs:interceptorOwnerHealthThreshold"
+                "betterdogs:bd_interceptor_owner_health_threshold", "betterdogs:interceptorOwnerHealthThreshold",
+                "betterdogs:bd_hoover_quirk_enabled", "betterdogs:bdHooverQuirkEnabled", "betterdogs:hooverQuirkEnabled"
         };
 
         try {
@@ -260,7 +271,8 @@ public class BetterDogsGameRulesTest {
                                     || BetterDogsGameRules.getEvasionReactionTicks(null) != 20
                                     || BetterDogsGameRules.getEvasionLateralImpulse(null) != 85
                                     || !BetterDogsGameRules.isProjectileInterceptEnabled(null)
-                                    || BetterDogsGameRules.getInterceptorOwnerHealthThreshold(null) != 10) {
+                                    || BetterDogsGameRules.getInterceptorOwnerHealthThreshold(null) != 10
+                                    || !BetterDogsGameRules.isHooverQuirkEnabled(null)) {
                                 throw new IllegalStateException("Unexpected fallback value during concurrent read");
                             }
                         }
