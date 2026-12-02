@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.7.35+26.1.2] - 2026-12-02
+
+### Fixed
+- **Clarified Low-Health (`< 30% HP`) Trigger in YACL Flee Chance Descriptions (`en_us` & `id_id`)**:
+  - Thank you to `Night Dragon(Jasmine)` (Discord) for reporting that the Pacifist flee chance tooltip could be misread as fleeing at full health.
+  - Updated `config.betterdogs.aggressiveFleeChance.description`, `config.betterdogs.pacifistFleeChance.description`, and `config.betterdogs.normalFleeChance.description` in both `en_us.json` and `id_id.json` to explicitly state that the flee chance applies when low on health (under 30% HP), matching the GameRule descriptions.
+
 ## [5.7.34+26.1.2] - 2026-11-30
 
 ### Changed
