@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.7.36+26.2] - 2026-12-02
+
+### Improved
+- **Interactive Click-to-Suggest `/betterdogs` & `/bd` Help Commands**:
+  - Updated the bare `/betterdogs` and `/bd` root hint to include a clickable, underlined `/betterdogs help` (or `/bd help`) suggestion with a hover tooltip instead of plain static text.
+  - Upgraded `/betterdogs help` and `/bd help` via `BetterDogsCommandHelpBuilder` so all 6 listed commands (`status`, `inspect`, `get`, `set`, `reset`, `reload`) use click-to-suggest auto-fill payloads with clean hover tooltips while keeping plain descriptions and the community/Ko-fi footer intact.
+
 ## [5.7.35+26.2] - 2026-12-02
 
 ### Fixed

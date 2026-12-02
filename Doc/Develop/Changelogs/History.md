@@ -1,5 +1,13 @@
 # Better Dogs History & Concept Changelog
 
+## [5.7.36+26.2] - 2026-12-02
+
+### Improved
+- **Interactive Click-to-Suggest `/betterdogs` & `/bd` Help Commands ([BL-BD-066])**:
+  - Extracted dedicated `BetterDogsCommandHelpBuilder` in `net.vanillaoutsider.betterdogs.command` using `ClickEvent.SuggestCommand` and `HoverEvent.ShowText` with sibling-leaf `Component.empty()` composition so static text, GOLD headers, and descriptions never inherit interactive click/hover styles.
+  - Wired `BetterDogsCommand` root `.executes(...)` to `BetterDogsCommandHelpBuilder.buildRootHint(literalName)` and `executeHelp(...)` to `BetterDogsCommandHelpBuilder.buildHelpMessage(literalName)` alongside `BetterDogsSupportFooter::build` (zero `DasikSupportHelper` coupling).
+  - Added 4-pillar `BetterDogsCommandInteractivityTest` covering null/slash fuzzing, 50-thread concurrency, license/sidedness source contract checks, and recursive Component AST positive/negative assertions.
+
 ## [5.7.24+26.2] - 2026-11-23
 
 ### Fixed

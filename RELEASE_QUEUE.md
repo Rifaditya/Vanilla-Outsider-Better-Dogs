@@ -5,6 +5,7 @@ Open this file in your editor and change `[ ]` to `[x]` when you publish a versi
 
 ## 🚀 Published & Backlog Queue
 
+- [ ] **Better Dogs 5.7.36+26.2** - Interactive Click-to-Suggest `/betterdogs` & `/bd` Help Commands & Root Hint (BL-BD-066)
 - [ ] **Better Dogs 5.7.35+26.2** - Clarify Low-Health (< 30% HP) Trigger in YACL Flee Chance Descriptions (en_us & id_id) (BL-BD-065)
 - [ ] **Better Dogs 5.7.34+26.2** - Make Hoover Quirk Rare (~12.3%), Tamed-Only & Toggleable via `bd_hoover_quirk_enabled` / `enableHooverQuirk` (BL-BD-072)
 - [ ] **Better Dogs 5.7.33+26.2** - Null-Safe Blood Feud Target UUID Matching Across Combat & Target Mixins (BL-BD-056)
