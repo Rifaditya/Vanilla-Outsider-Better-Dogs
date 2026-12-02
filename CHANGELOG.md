@@ -1,5 +1,12 @@
 # Changelog - Vanilla Outsider: Better Dogs (MC 1.20.1)
 
+## [1.7.35+1.20.1] - 2026-12-02
+
+### Fixed
+- **Clarified Low-Health (< 30% HP) Trigger in YACL Flee Chance Descriptions** *(Reported by Night Dragon(Jasmine) on Discord)*:
+  - Special thanks to `Night Dragon(Jasmine)` on Discord for pointing out that the Pacifist flee chance description previously said "when threatened", which could be misread as fleeing at full health instead of only when low on health.
+  - Updated `config.betterdogs.aggressiveFleeChance.description`, `config.betterdogs.pacifistFleeChance.description`, and `config.betterdogs.normalFleeChance.description` in `en_us` and `id_id` across both asset namespaces (`assets/betterdogs/lang/` and `assets/vanilla-outsider-better-dogs/lang/`) to clearly specify fleeing from combat when low on health (under 30% HP).
+
 ## [1.7.34+1.20.1] - 2026-11-30
 
 ### Fixed
