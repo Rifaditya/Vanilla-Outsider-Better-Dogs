@@ -1,5 +1,12 @@
 # Changelog - Vanilla Outsider: Better Dogs (MC 1.21.1)
 
+## [1.7.34+1.21.1] - 2026-12-02
+
+### Fixed
+- **Clearer Low-Health (< 30% HP) Trigger in Flee Chance Config Descriptions** *(Reported by Night Dragon(Jasmine) on Discord)*:
+  - Special thanks to `Night Dragon(Jasmine)` on Discord for pointing out confusing wording in the Pacifist flee chance description!
+  - Updated the English (`en_us`) and Indonesian (`id_id`) ModMenu / YACL configuration descriptions for `Aggressive: Flee Chance (%)`, `Pacifist: Flee Chance (%)`, and `Normal: Flee Chance (%)` so all three clearly state that wolves flee from combat when low on health (under 30% HP), replacing vague "when threatened" / "when severely hurt" wording.
+
 ## [1.7.33+1.21.1] - 2026-11-30
 
 ### Fixed
