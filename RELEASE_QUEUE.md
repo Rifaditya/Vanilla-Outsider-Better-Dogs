@@ -5,6 +5,7 @@ Open this file in your editor and change `[ ]` to `[x]` when you publish a versi
 
 ## 🚀 Published & Backlog Queue
 
+- [ ] **Better Dogs 1.7.34+1.21.11** [Fabric + NeoForge] - Interactive Click-to-Suggest `/betterdogs` & `/bd` Help Commands, Root Hint & Support Footer (BL-BD-066)
 - [ ] **Better Dogs 1.7.33+1.21.11** [Fabric + NeoForge] - Clarify Low-Health (< 30% HP) Trigger in YACL Flee Chance Descriptions (en_us & id_id) (BL-BD-065)
 - [ ] **Better Dogs 1.7.32+1.21.11** [Fabric + NeoForge] - Make Hoover Ground-Food Quirk Rare, Tamed-Only & GameRule-Toggleable (BL-BD-072)
 - [ ] **Better Dogs 1.7.31+1.21.11** [Fabric + NeoForge] - Null-Safe Blood Feud Target UUID Matching & Mixin Accessor Guards (BL-BD-056)
