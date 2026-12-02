@@ -1,5 +1,12 @@
 # Changelog - Vanilla Outsider: Better Dogs (MC 1.21.11)
 
+## [1.7.33+1.21.11] - 2026-12-02
+
+### Fixed
+- **Clarified Low-Health (`< 30% HP`) Trigger in YACL Flee Chance Descriptions (`en_us` & `id_id`)** *(Reported by Night Dragon(Jasmine) on Discord)*:
+  - Special thanks to `Night Dragon(Jasmine)` on Discord for reporting the misleading YACL tooltip phrasing!
+  - Updated `config.betterdogs.pacifistFleeChance.description`, `config.betterdogs.aggressiveFleeChance.description`, and `config.betterdogs.normalFleeChance.description` in `en_us.json` and `id_id.json` across Fabric and NeoForge to explicitly state `"flee from combat when low on health (under 30% HP)"` / `"kabur dari pertarungan saat darah rendah (di bawah 30% HP)"`, matching the GameRule descriptions and the other 14 locales.
+
 ## [1.7.32+1.21.11] - 2026-11-30
 
 ### Fixed
