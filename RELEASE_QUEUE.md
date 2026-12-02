@@ -5,6 +5,7 @@ Open this file in your editor and change `[ ]` to `[x]` when you publish a versi
 
 ## 🚀 Published & Backlog Queue
 
+- [ ] **Better Dogs 5.7.35+26.3** - Clarify Low-Health (< 30% HP) Trigger in YACL Flee Chance Descriptions (en_us & id_id) (BL-BD-065)
 - [ ] **Better Dogs 5.7.34+26.3** - Make Hoover Quirk Rare (~12.3%), Tamed-Only & Toggleable via `bd_hoover_quirk_enabled` / `enableHooverQuirk` (BL-BD-072)
 - [ ] **Better Dogs 5.7.33+26.3** - Null-Safe Blood Feud Target UUID Matching Across Combat & Target Mixins (BL-BD-056)
 - [ ] **Better Dogs 5.7.32+26.3** - Halt Leashed Guard Dog Patrol & Aggro Lunges While Preserving Guard Post & Stationary Watchdog Alarm (BL-BD-048)
