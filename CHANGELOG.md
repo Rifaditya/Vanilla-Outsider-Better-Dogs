@@ -1,5 +1,12 @@
 # Changelog - Vanilla Outsider: Better Dogs (MC 1.21.1)
 
+## [1.7.35+1.21.1] - 2026-12-02
+
+### Improved
+- **Interactive Click-to-Suggest `/betterdogs` & `/bd` Help Commands**:
+  - Updated the bare `/betterdogs` and `/bd` root hint to render a clickable, underlined `/betterdogs help` (or `/bd help`) suggestion with a hover tooltip instead of plain static text.
+  - Upgraded `/betterdogs help` and `/bd help` so all 6 listed commands (`status`, `inspect`, `get`, `set`, `reset`, `reload`) auto-fill the chat input bar on click with clean hover tooltips while keeping plain descriptions and the clickable Discord / Ko-fi community footer on both `help` and `status`.
+
 ## [1.7.34+1.21.1] - 2026-12-02
 
 ### Fixed
