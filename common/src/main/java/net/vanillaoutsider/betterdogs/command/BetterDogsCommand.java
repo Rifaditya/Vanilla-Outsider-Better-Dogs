@@ -177,8 +177,7 @@ public class BetterDogsCommand {
     private static LiteralArgumentBuilder<CommandSourceStack> buildCommandTree(String literalName) {
         return Commands.literal(literalName)
                 .executes(context -> {
-                    context.getSource().sendSuccess(() -> Component.literal(
-                            "§6[Better Dogs]§r Type §a/" + literalName + " help§r for command reference."), false);
+                    context.getSource().sendSuccess(() -> BetterDogsCommandHelpBuilder.buildRootHint(literalName), false);
                     return 1;
                 })
                 .then(Commands.literal("help")
@@ -265,15 +264,7 @@ public class BetterDogsCommand {
     }
 
     private static int executeHelp(CommandSourceStack source, String literalName) {
-        source.sendSuccess(() -> Component.literal(
-                "§6--- Vanilla Outsider: Better Dogs Commands ---§r\n" +
-                "§a/" + literalName + " status§r - Display categorized summary of companion GameRules\n" +
-                "§a/" + literalName + " inspect <targets>§r - Inspect physical traits and voice pitch of targeted dogs\n" +
-                "§a/" + literalName + " get <rule>§r - Query current value of a GameRule\n" +
-                "§a/" + literalName + " set <rule> <val>§r - Modify a GameRule value (Gamemasters)\n" +
-                "§a/" + literalName + " reset§r - Reset all Better Dogs GameRules to factory defaults (Gamemasters)\n" +
-                "§a/" + literalName + " reload§r - Validate and re-sync active GameRules (Gamemasters)"
-        ), false);
+        source.sendSuccess(() -> BetterDogsCommandHelpBuilder.buildHelpMessage(literalName), false);
         source.sendSuccess(BetterDogsSupportFooter::build, false);
         return 1;
     }
