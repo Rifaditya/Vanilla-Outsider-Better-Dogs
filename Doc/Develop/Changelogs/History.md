@@ -1,5 +1,13 @@
 # Better Dogs - Historical Changelog
 
+## [1.7.36+1.20.1] - 2026-12-02
+
+### Improved
+- **Interactive Click-to-Suggest `/betterdogs` & `/bd` Help Commands ([BL-BD-066])**:
+  - Ported `BetterDogsSupportFooter` and `BetterDogsCommandHelpBuilder` (`LEGACY_PERMISSION_LABEL = "(Permission 2)"`) into `net.vanillaoutsider.betterdogs.command` using 1.20.1 `ClickEvent.Action.SUGGEST_COMMAND`, `ClickEvent.Action.OPEN_URL`, and `HoverEvent.Action.SHOW_TEXT` with sibling-leaf `Component.empty()` composition and `Component.translatableWithFallback(...)` so static text, GOLD headers, and descriptions never inherit interactive click/hover styles.
+  - Wired `BetterDogsCommand` root `.executes(...)` to `BetterDogsCommandHelpBuilder.buildRootHint(literalName)`, `executeHelp(...)` to `BetterDogsCommandHelpBuilder.buildHelpMessage(literalName)` + `BetterDogsSupportFooter::build`, and `executeStatus(...)` to append `BetterDogsSupportFooter::build` (zero `DasikSupportHelper` coupling) across Fabric and Forge.
+  - Added 4-pillar `BetterDogsCommandInteractivityTest` (`LiteralContents` AST inspection, Java 17) covering null/slash fuzzing, 50-thread concurrency, license/sidedness source contract checks, and recursive Component AST positive/negative assertions.
+
 ## [1.7.25+1.20.1] - 2026-11-23
 
 ### Fixed
