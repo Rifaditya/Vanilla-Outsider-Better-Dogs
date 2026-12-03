@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.7.37+26.3] - 2026-12-03
+
+### Changed
+- **DasikLibrary Command Framework v2 Migration (`BetterDogsCommand`, `CommandSuggestionsHelper`, `BetterDogs`) (BL-BD-023)**:
+  - Migrated `/betterdogs` and `/bd` to `DasikLibrary` (`>= 1.14.0`) `ModCommandDispatcher.registerSuite`, `UniversalCommandRegistry`, and `GameRuleCommandBridge` with synchronized `ensureBridgeBound()` re-binding across all 110 canonical GameRules (33 booleans, 77 integers) and camelCase/short aliases.
+  - Enabled `withStrictBounds(true)` matching exact positive/percentage bounds while preserving negative personality defaults (`bd_aggressive_health = -10`, `bd_paci_speed_percent = -10`) and unified `CommandSuggestionsHelper` onto `BetterDogsCommand.getBridge()` (closing the missing `bd_horn_commands_enabled` suggestion gap).
+  - Preserved interactive `BetterDogsCommandHelpBuilder` click-to-suggest help/root hints, `BetterDogsSupportFooter`, 4-category `/betterdogs status`, `/betterdogs inspect <targets>`, and `BD_DEBUGGING`-gated `/betterdogs debug` subcommands with zero `DasikSupportHelper` or client imports.
+
 ## [5.7.36+26.3] - 2026-12-02
 
 ### Improved
