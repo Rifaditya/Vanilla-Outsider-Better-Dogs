@@ -412,8 +412,8 @@ public class BetterDogsAllVersionSidednessContractTest {
         assertTrue(Files.exists(betterDogsPath), "BetterDogs.java must exist");
         String betterDogsContent = Files.readString(betterDogsPath, StandardCharsets.UTF_8);
         assertFalse(betterDogsContent.contains("1.7.4"), "BetterDogs.java must not retain stale 1.7.4 DasikLibrary message");
-        assertTrue(betterDogsContent.contains("Requires version 1.12.0 or higher"),
-                "BetterDogs.java must enforce DasikLibrary 1.12.0 floor in crash guard");
+        assertTrue(betterDogsContent.contains("Requires version 1.14.0 or higher"),
+                "BetterDogs.java must enforce DasikLibrary 1.14.0 floor in crash guard");
 
         String[] mixinConfigs = {
             "common/src/main/resources/vanilla-outsider-better-dogs.mixins.json",

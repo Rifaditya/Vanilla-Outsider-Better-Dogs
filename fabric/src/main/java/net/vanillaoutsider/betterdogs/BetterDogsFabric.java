@@ -5,12 +5,10 @@ package net.vanillaoutsider.betterdogs;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
-import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.minecraft.resources.Identifier;
-import net.vanillaoutsider.betterdogs.command.BetterDogsCommand;
 import net.vanillaoutsider.betterdogs.network.BetterDogsClientCapPayload;
 import net.vanillaoutsider.betterdogs.util.DogCommandManager;
 import net.vanillaoutsider.betterdogs.world.BetterDogsSpawningFabric;
@@ -23,13 +21,8 @@ public class BetterDogsFabric implements ModInitializer {
 
     @Override
     public void onInitialize() {
-        // Initialize common logic
+        // Initialize common logic (registers command suite via ModCommandDispatcher)
         BetterDogs.init();
-
-        // Register commands on Fabric
-        CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
-            BetterDogsCommand.register(dispatcher);
-        });
 
         // Register entity & block interaction callbacks
         UseEntityCallback.EVENT.register((player, level, hand, entity, hitResult) -> {
