@@ -35,6 +35,7 @@ public class BetterDogs {
         LOGGER.info("[Better Dogs 1.21.11] Initializing Core Personality & DNA System...");
         net.vanillaoutsider.betterdogs.config.BetterDogsConfig.load(net.dasik.social.platform.Services.PLATFORM.getConfigDir());
         BetterDogsGameRules.init();
+        net.vanillaoutsider.betterdogs.command.BetterDogsCommand.registerSuite();
         LOGGER.info("[Better Dogs 1.21.11] Registered 80+ GameRules.");
 
         // SoundEvents, Spawning, and Criteria Triggers are registered per-loader (BetterDogsFabric / BetterDogsNeoForge)

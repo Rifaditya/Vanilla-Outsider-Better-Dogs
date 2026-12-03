@@ -8,12 +8,10 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.NetworkRegistry;
 import net.neoforged.neoforge.registries.RegisterEvent;
-import net.vanillaoutsider.betterdogs.command.BetterDogsCommand;
 import net.vanillaoutsider.betterdogs.network.BetterDogsClientCapPayload;
 import net.vanillaoutsider.betterdogs.util.DogCommandManager;
 import net.vanillaoutsider.betterdogs.util.WolfHowlAudioHelper;
@@ -55,11 +53,6 @@ public class BetterDogsNeoForge {
                 BetterDogsClientCapPayload.CODEC,
                 (payload, ctx) -> {}
         );
-    }
-
-    @SubscribeEvent
-    public void onRegisterCommands(RegisterCommandsEvent event) {
-        BetterDogsCommand.register(event.getDispatcher());
     }
 
     @SubscribeEvent

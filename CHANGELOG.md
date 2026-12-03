@@ -1,5 +1,14 @@
 # Changelog - Vanilla Outsider: Better Dogs (MC 1.21.11)
 
+## [1.7.35+1.21.11] - 2026-12-03
+
+### Changed
+- **DasikLibrary Command Framework v2 Migration (`BetterDogsCommand`, `CommandSuggestionsHelper`, `BetterDogs`, `BetterDogsFabric`, `BetterDogsNeoForge`) (BL-BD-023)**:
+  - Migrated `/betterdogs` and `/bd` to `DasikLibrary` (`>= 1.5.0+1.21.11`) `ModCommandDispatcher.registerSuite`, `UniversalCommandRegistry`, and `GameRuleCommandBridge` with synchronized `ensureBridgeBound()` re-binding across all 90 canonical GameRules (27 booleans, 63 integers) and camelCase/short aliases.
+  - Wired `BetterDogsCommand.registerSuite()` into common `BetterDogs.init()` right after `BetterDogsGameRules.init()` and removed duplicate loader-specific `CommandRegistrationCallback` / `RegisterCommandsEvent` listeners from `BetterDogsFabric` and `BetterDogsNeoForge`.
+  - Enabled `withStrictBounds(true)` enforcing positive/percentage bounds (`bd_dog_play_fight_frequency` `[0, 72000]`, `bd_dog_play_fight_chance` `[0, 100]`, `bd_wolf_min_scale_percent` & `bd_wolf_max_scale_percent` `>= 1`) while preserving negative personality defaults (`bd_aggressive_health = -10`, `bd_paci_speed_percent = -10`) and unified `CommandSuggestionsHelper` onto `BetterDogsCommand.getBridge()` (closing the missing `bd_horn_commands_enabled` suggestion gap).
+  - Preserved interactive `BetterDogsCommandHelpBuilder` click-to-suggest help/root hints, `BetterDogsSupportFooter`, 4-category `/betterdogs status`, and `/betterdogs inspect <targets>` with zero `DasikSupportHelper`, Fabric, or client imports in `common`.
+
 ## [1.7.34+1.21.11] - 2026-12-02
 
 ### Improved

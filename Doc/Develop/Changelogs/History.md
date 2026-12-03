@@ -1,5 +1,15 @@
 # Better Dogs - Historical Changelog
 
+## [1.7.35+1.21.11] - 2026-12-03
+
+### Changed
+- **DasikLibrary Command Framework v2 Migration ([BL-BD-023])**:
+  - Upgraded `dasik_library_version` to `1.5.0+1.21.11` (`"dasik-library": ">=1.5.0"` in `fabric.mod.json` and `versionRange="[1.5.0,)"` in `neoforge.mods.toml`).
+  - Replaced manual `BOOL_MAP`/`INT_MAP` dispatch and duplicate Brigadier boilerplate in `BetterDogsCommand` with `ModCommandDispatcher.registerSuite("betterdogs", ...)` backed by `UniversalCommandRegistry` and a re-bindable `synchronized ensureBridgeBound()` `GameRuleCommandBridge` tracking `BD_STORM_ANXIETY` and `BD_HOOVER_QUIRK_ENABLED`.
+  - Wired `BetterDogsCommand.registerSuite()` into `BetterDogs.init()` across both Fabric and NeoForge and removed redundant `CommandRegistrationCallback` / `RegisterCommandsEvent` listeners from `BetterDogsFabric` and `BetterDogsNeoForge`.
+  - Registered all 27 boolean and 63 integer GameRules with `withStrictBounds(true)`, namespace/prefix `withKeyNormalizer(...)`, camelCase/short aliases, `BetterDogsCommandHelpBuilder` root hint and help builder, `BetterDogsSupportFooter`, 4-category `buildStatusMessage`, and `inspect` subcommand.
+  - Slimmed `CommandSuggestionsHelper` into a single-source facade delegating to `BetterDogsCommand.getBridge()`, unifying `bd_horn_commands_enabled` into tab-completion suggestions, and added `BL-BD-023` strict-bounds and `ensureBridgeBound()` re-binding assertions in `CommandSuiteTest`.
+
 ## [1.7.34+1.21.11] - 2026-12-02
 
 ### Improved

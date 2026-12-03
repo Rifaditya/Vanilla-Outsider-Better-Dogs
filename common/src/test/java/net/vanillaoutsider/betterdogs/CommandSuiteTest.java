@@ -3,9 +3,12 @@ package net.vanillaoutsider.betterdogs;
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.tree.CommandNode;
+import net.dasik.social.api.command.GameRuleCommandBridge;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.world.level.gamerules.GameRule;
 import net.vanillaoutsider.betterdogs.command.BetterDogsCommand;
 import net.vanillaoutsider.betterdogs.command.CommandSuggestionsHelper;
+import net.vanillaoutsider.betterdogs.registry.BetterDogsGameRules;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -92,5 +95,70 @@ public class CommandSuiteTest {
         assertTrue(CommandSuggestionsHelper.getAllRules().contains("bd_dog_play_fighting"));
         assertTrue(CommandSuggestionsHelper.getAllRules().contains("bd_play_penalty_minutes"));
         assertTrue(CommandSuggestionsHelper.getAllRules().contains("bd_hoover_quirk_enabled"));
+        assertTrue(CommandSuggestionsHelper.getAllRules().contains("bd_horn_commands_enabled"));
+    }
+
+    @Test
+    public void testBridgeStrictBoundsAndHornRuleParity() {
+        assertTrue(CommandSuggestionsHelper.isBooleanRule("bd_horn_commands_enabled"));
+        assertTrue(CommandSuggestionsHelper.isBooleanRule("horn_commands_enabled"));
+        assertTrue(CommandSuggestionsHelper.isBooleanRule("betterdogs:bd_horn_commands_enabled"));
+        assertEquals("bd_hoover_quirk_enabled", CommandSuggestionsHelper.normalizeRuleName("bdHooverQuirkEnabled"));
+        assertEquals("bd_dog_play_fight_frequency", CommandSuggestionsHelper.normalizeRuleName("playFightFrequency"));
+
+        GameRuleCommandBridge bridge = BetterDogsCommand.getBridge();
+        try {
+            assertTrue(bridge.setValue(null, "bd_wolf_min_scale_percent", "0").isError(),
+                    "bd_wolf_min_scale_percent = 0 must be rejected under strict bounds");
+            assertTrue(bridge.setValue(null, "bd_wolf_max_scale_percent", "0").isError(),
+                    "bd_wolf_max_scale_percent = 0 must be rejected under strict bounds");
+            assertTrue(bridge.setValue(null, "bd_dog_play_fight_chance", "101").isError(),
+                    "bd_dog_play_fight_chance = 101 must be rejected under strict bounds");
+            assertTrue(bridge.setValue(null, "bd_dog_play_fight_frequency", "-1").isError(),
+                    "bd_dog_play_fight_frequency = -1 must be rejected under strict bounds");
+            assertTrue(bridge.setValue(null, "bd_storm_anxiety", "maybe").isError(),
+                    "Invalid boolean literal must be rejected");
+            assertEquals(GameRuleCommandBridge.Status.ERROR_NOT_FOUND,
+                    bridge.setValue(null, "non_existent_rule_xyz", "true").getStatus());
+
+            GameRuleCommandBridge.SetResult negAggro = bridge.setValue(null, "bd_aggressive_health", "-10");
+            assertTrue(negAggro.isSuccess(), "Negative default bd_aggressive_health = -10 must be permitted");
+            assertEquals(-10, negAggro.getValue());
+
+            GameRuleCommandBridge.SetResult negPaci = bridge.setValue(null, "bd_paci_speed_percent", "-10");
+            assertTrue(negPaci.isSuccess(), "Negative default bd_paci_speed_percent = -10 must be permitted");
+            assertEquals(-10, negPaci.getValue());
+        } finally {
+            bridge.resetToDefaults(null);
+        }
+    }
+
+    @Test
+    public void testEnsureBridgeBoundRebindsLiveGameRules() {
+        BetterDogsGameRules.init();
+        GameRule<Boolean> registeredStorm = BetterDogsGameRules.BD_STORM_ANXIETY;
+        GameRule<Boolean> registeredHoover = BetterDogsGameRules.BD_HOOVER_QUIRK_ENABLED;
+        assertNotNull(registeredStorm, "BD_STORM_ANXIETY should be registered");
+        assertNotNull(registeredHoover, "BD_HOOVER_QUIRK_ENABLED should be registered");
+
+        try {
+            BetterDogsGameRules.BD_STORM_ANXIETY = null;
+            BetterDogsGameRules.BD_HOOVER_QUIRK_ENABLED = null;
+            BetterDogsCommand.ensureBridgeBound();
+            assertNull(BetterDogsCommand.getBridge().getRuleEntry("bd_storm_anxiety").getRule(),
+                    "ensureBridgeBound() should reflect unbound handle when rule identity changes");
+
+            BetterDogsGameRules.BD_STORM_ANXIETY = registeredStorm;
+            BetterDogsGameRules.BD_HOOVER_QUIRK_ENABLED = registeredHoover;
+            BetterDogsCommand.ensureBridgeBound();
+            assertSame(registeredStorm, BetterDogsCommand.getBridge().getRuleEntry("bd_storm_anxiety").getRule(),
+                    "ensureBridgeBound() must re-bind live BD_STORM_ANXIETY handle");
+            assertSame(registeredHoover, BetterDogsCommand.getBridge().getRuleEntry("bd_hoover_quirk_enabled").getRule(),
+                    "ensureBridgeBound() must re-bind live BD_HOOVER_QUIRK_ENABLED handle");
+        } finally {
+            BetterDogsGameRules.BD_STORM_ANXIETY = registeredStorm;
+            BetterDogsGameRules.BD_HOOVER_QUIRK_ENABLED = registeredHoover;
+            BetterDogsCommand.ensureBridgeBound();
+        }
     }
 }
