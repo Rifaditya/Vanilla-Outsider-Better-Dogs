@@ -187,8 +187,8 @@ public class BetterDogsAllVersionSidednessContractTest {
         JsonObject depends = json.getAsJsonObject("depends");
         assertNotNull(depends, "fabric.mod.json must declare depends object");
         assertTrue(depends.has("dasik-library"), "fabric.mod.json must declare dasik-library dependency");
-        assertEquals(">=1.4.1", depends.get("dasik-library").getAsString(),
-                "fabric.mod.json must require dasik-library >=1.4.1");
+        assertEquals(">=1.5.0", depends.get("dasik-library").getAsString(),
+                "fabric.mod.json must require dasik-library >=1.5.0");
 
         JsonObject entrypoints = json.getAsJsonObject("entrypoints");
         assertNotNull(entrypoints, "fabric.mod.json must declare entrypoints object");
@@ -205,8 +205,8 @@ public class BetterDogsAllVersionSidednessContractTest {
         assertTrue(Files.exists(neoforgeModsPath), "neoforge.mods.toml must exist at " + neoforgeModsPath);
         String neoforgeToml = Files.readString(neoforgeModsPath, StandardCharsets.UTF_8);
         assertTrue(neoforgeToml.contains("modId=\"dasik_library\""), "neoforge.mods.toml must declare dasik_library dependency");
-        assertTrue(neoforgeToml.contains("versionRange=\"[1.4.1,)\""),
-                "neoforge.mods.toml must require dasik_library versionRange=\"[1.4.1,)\"");
+        assertTrue(neoforgeToml.contains("versionRange=\"[1.5.0,)\""),
+                "neoforge.mods.toml must require dasik_library versionRange=\"[1.5.0,)\"");
 
         Path commonRoot = findCommonRoot();
         Path modMenuPath = commonRoot.resolve("src/main/java/net/vanillaoutsider/betterdogs/config/client/ModMenuIntegration.java");

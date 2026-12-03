@@ -35,6 +35,7 @@ public class BetterDogs {
         LOGGER.info("[Better Dogs 1.21.1] Initializing Core Personality & DNA System...");
         net.vanillaoutsider.betterdogs.config.BetterDogsConfig.load(net.dasik.social.platform.Services.PLATFORM.getConfigDir());
         BetterDogsGameRules.init();
+        net.vanillaoutsider.betterdogs.command.BetterDogsCommand.registerSuite();
         LOGGER.info("[Better Dogs 1.21.1] Registered 80+ GameRules.");
 
         // Register Hive Mind Social Events (V3.1) - Migrated to DasikLibrary
