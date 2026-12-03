@@ -4,6 +4,7 @@ package net.vanillaoutsider.betterdogs;
 import com.mojang.authlib.GameProfile;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.tree.CommandNode;
+import net.dasik.social.api.command.GameRuleCommandBridge;
 import net.minecraft.SharedConstants;
 import net.minecraft.SystemReport;
 import net.minecraft.commands.CommandSource;
@@ -11,6 +12,7 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.Bootstrap;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
@@ -137,61 +139,54 @@ public class CommandSuiteTest {
         assertTrue(CommandSuggestionsHelper.getAllRules().contains("bd_projectile_intercept"));
         assertTrue(CommandSuggestionsHelper.getAllRules().contains("bd_interceptor_owner_health_threshold"));
         assertTrue(CommandSuggestionsHelper.getAllRules().contains("bd_hoover_quirk_enabled"));
+        assertTrue(CommandSuggestionsHelper.getAllRules().contains("bd_horn_commands_enabled"));
     }
 
     @Test
-    @SuppressWarnings("unchecked")
-    public void testCommandMapsContainZeroNullsAndCorrectDefaults() throws Exception {
-        Map<String, GameRules.Key<GameRules.BooleanValue>> boolMap =
-                (Map<String, GameRules.Key<GameRules.BooleanValue>>) getStaticField(BetterDogsCommand.class, "BOOL_MAP");
-        Map<String, GameRules.Key<GameRules.IntegerValue>> intMap =
-                (Map<String, GameRules.Key<GameRules.IntegerValue>>) getStaticField(BetterDogsCommand.class, "INT_MAP");
-        Map<String, Integer> intDefaults =
-                (Map<String, Integer>) getStaticField(BetterDogsCommand.class, "INT_DEFAULTS");
+    public void testCommandMapsContainZeroNullsAndCorrectDefaults() {
+        GameRuleCommandBridge bridge = BetterDogsCommand.getBridge();
+        assertFalse(bridge.getRegisteredKeys().isEmpty(), "Bridge registered keys must not be empty");
 
-        assertFalse(boolMap.isEmpty(), "BOOL_MAP must not be empty");
-        assertFalse(intMap.isEmpty(), "INT_MAP must not be empty");
-
-        for (Map.Entry<String, GameRules.Key<GameRules.BooleanValue>> e : boolMap.entrySet()) {
-            assertNotNull(e.getValue(), "BOOL_MAP contains null key for rule: " + e.getKey());
-        }
-        for (Map.Entry<String, GameRules.Key<GameRules.IntegerValue>> e : intMap.entrySet()) {
-            assertNotNull(e.getValue(), "INT_MAP contains null key for rule: " + e.getKey());
+        for (String key : bridge.getRegisteredKeys()) {
+            GameRuleCommandBridge.RuleEntry entry = bridge.getRuleEntry(key);
+            assertNotNull(entry, "Bridge missing RuleEntry for key: " + key);
+            assertNotNull(entry.getRule(), "Bridge contains null GameRule handle for rule: " + key);
         }
 
         // Verify reconciled default 30 for bd_max_scale_deviation
-        assertEquals(30, intDefaults.get("bd_max_scale_deviation"));
-        assertEquals(30, intDefaults.get("maxscaledeviation"));
+        assertEquals(30, bridge.getRuleEntry("bd_max_scale_deviation").getDefaultValue());
+        assertEquals(30, bridge.getRuleEntry("maxscaledeviation").getDefaultValue());
 
-        // Verify all 12 rules and their aliases are wired in BOOL_MAP / INT_MAP
-        assertSame(BetterDogsGameRules.BD_DOG_GENETICS_ENABLED, boolMap.get("bd_dog_genetics_enabled"));
-        assertSame(BetterDogsGameRules.BD_DOG_GENETICS_ENABLED, boolMap.get("doggeneticsenabled"));
-        assertSame(BetterDogsGameRules.BD_ARCHETYPES_ENABLED, boolMap.get("bd_personality_archetypes_enabled"));
-        assertSame(BetterDogsGameRules.BD_ARCHETYPES_ENABLED, boolMap.get("personalityarchetypesenabled"));
-        assertSame(BetterDogsGameRules.BD_CANINE_EXPLOSIVE_REFLEX_ENABLED, boolMap.get("bd_canine_explosive_reflex_enabled"));
-        assertSame(BetterDogsGameRules.BD_CANINE_EXPLOSIVE_REFLEX_ENABLED, boolMap.get("canineexplosivereflexenabled"));
-        assertSame(BetterDogsGameRules.BD_BALLISTIC_EVASION_ENABLED, boolMap.get("bd_ballistic_evasion_enabled"));
-        assertSame(BetterDogsGameRules.BD_BALLISTIC_EVASION_ENABLED, boolMap.get("ballisticevasionenabled"));
-        assertSame(BetterDogsGameRules.BD_PROJECTILE_INTERCEPT, boolMap.get("bd_projectile_intercept"));
-        assertSame(BetterDogsGameRules.BD_PROJECTILE_INTERCEPT, boolMap.get("projectileintercept"));
-        assertSame(BetterDogsGameRules.BD_HOOVER_QUIRK_ENABLED, boolMap.get("bd_hoover_quirk_enabled"));
-        assertSame(BetterDogsGameRules.BD_HOOVER_QUIRK_ENABLED, boolMap.get("bdhooverquirkenabled"));
-        assertSame(BetterDogsGameRules.BD_HOOVER_QUIRK_ENABLED, boolMap.get("hooverquirkenabled"));
+        // Verify all 12 rules and their aliases are wired in the bridge
+        assertSame(BetterDogsGameRules.BD_DOG_GENETICS_ENABLED, bridge.getRuleEntry("bd_dog_genetics_enabled").getRule());
+        assertSame(BetterDogsGameRules.BD_DOG_GENETICS_ENABLED, bridge.getRuleEntry("doggeneticsenabled").getRule());
+        assertSame(BetterDogsGameRules.BD_ARCHETYPES_ENABLED, bridge.getRuleEntry("bd_personality_archetypes_enabled").getRule());
+        assertSame(BetterDogsGameRules.BD_ARCHETYPES_ENABLED, bridge.getRuleEntry("personalityarchetypesenabled").getRule());
+        assertSame(BetterDogsGameRules.BD_CANINE_EXPLOSIVE_REFLEX_ENABLED, bridge.getRuleEntry("bd_canine_explosive_reflex_enabled").getRule());
+        assertSame(BetterDogsGameRules.BD_CANINE_EXPLOSIVE_REFLEX_ENABLED, bridge.getRuleEntry("canineexplosivereflexenabled").getRule());
+        assertSame(BetterDogsGameRules.BD_BALLISTIC_EVASION_ENABLED, bridge.getRuleEntry("bd_ballistic_evasion_enabled").getRule());
+        assertSame(BetterDogsGameRules.BD_BALLISTIC_EVASION_ENABLED, bridge.getRuleEntry("ballisticevasionenabled").getRule());
+        assertSame(BetterDogsGameRules.BD_PROJECTILE_INTERCEPT, bridge.getRuleEntry("bd_projectile_intercept").getRule());
+        assertSame(BetterDogsGameRules.BD_PROJECTILE_INTERCEPT, bridge.getRuleEntry("projectileintercept").getRule());
+        assertSame(BetterDogsGameRules.BD_HOOVER_QUIRK_ENABLED, bridge.getRuleEntry("bd_hoover_quirk_enabled").getRule());
+        assertSame(BetterDogsGameRules.BD_HOOVER_QUIRK_ENABLED, bridge.getRuleEntry("bdhooverquirkenabled").getRule());
+        assertSame(BetterDogsGameRules.BD_HOOVER_QUIRK_ENABLED, bridge.getRuleEntry("hooverquirkenabled").getRule());
+        assertSame(BetterDogsGameRules.BD_HORN_COMMANDS_ENABLED, bridge.getRuleEntry("bd_horn_commands_enabled").getRule());
 
-        assertSame(BetterDogsGameRules.BD_MAX_SCALE_DEVIATION, intMap.get("bd_max_scale_deviation"));
-        assertSame(BetterDogsGameRules.BD_MAX_SCALE_DEVIATION, intMap.get("maxscaledeviation"));
-        assertSame(BetterDogsGameRules.BD_ARCHETYPE_DISTRIBUTION_MODE, intMap.get("bd_personality_distribution_mode"));
-        assertSame(BetterDogsGameRules.BD_ARCHETYPE_DISTRIBUTION_MODE, intMap.get("personalitydistributionmode"));
-        assertSame(BetterDogsGameRules.BD_HAZARD_FLEE_RADIUS, intMap.get("bd_hazard_flee_radius"));
-        assertSame(BetterDogsGameRules.BD_HAZARD_FLEE_RADIUS, intMap.get("hazardfleeradius"));
-        assertSame(BetterDogsGameRules.BD_FLEE_SPEED_MULTIPLIER, intMap.get("bd_flee_speed_multiplier"));
-        assertSame(BetterDogsGameRules.BD_FLEE_SPEED_MULTIPLIER, intMap.get("fleespeedmultiplier"));
-        assertSame(BetterDogsGameRules.BD_EVASION_REACTION_TICKS, intMap.get("bd_evasion_reaction_ticks"));
-        assertSame(BetterDogsGameRules.BD_EVASION_REACTION_TICKS, intMap.get("evasionreactionticks"));
-        assertSame(BetterDogsGameRules.BD_EVASION_LATERAL_IMPULSE, intMap.get("bd_evasion_lateral_impulse"));
-        assertSame(BetterDogsGameRules.BD_EVASION_LATERAL_IMPULSE, intMap.get("evasionlateralimpulse"));
-        assertSame(BetterDogsGameRules.BD_INTERCEPTOR_OWNER_HEALTH_THRESHOLD, intMap.get("bd_interceptor_owner_health_threshold"));
-        assertSame(BetterDogsGameRules.BD_INTERCEPTOR_OWNER_HEALTH_THRESHOLD, intMap.get("interceptorownerhealththreshold"));
+        assertSame(BetterDogsGameRules.BD_MAX_SCALE_DEVIATION, bridge.getRuleEntry("bd_max_scale_deviation").getRule());
+        assertSame(BetterDogsGameRules.BD_MAX_SCALE_DEVIATION, bridge.getRuleEntry("maxscaledeviation").getRule());
+        assertSame(BetterDogsGameRules.BD_ARCHETYPE_DISTRIBUTION_MODE, bridge.getRuleEntry("bd_personality_distribution_mode").getRule());
+        assertSame(BetterDogsGameRules.BD_ARCHETYPE_DISTRIBUTION_MODE, bridge.getRuleEntry("personalitydistributionmode").getRule());
+        assertSame(BetterDogsGameRules.BD_HAZARD_FLEE_RADIUS, bridge.getRuleEntry("bd_hazard_flee_radius").getRule());
+        assertSame(BetterDogsGameRules.BD_HAZARD_FLEE_RADIUS, bridge.getRuleEntry("hazardfleeradius").getRule());
+        assertSame(BetterDogsGameRules.BD_FLEE_SPEED_MULTIPLIER, bridge.getRuleEntry("bd_flee_speed_multiplier").getRule());
+        assertSame(BetterDogsGameRules.BD_FLEE_SPEED_MULTIPLIER, bridge.getRuleEntry("fleespeedmultiplier").getRule());
+        assertSame(BetterDogsGameRules.BD_EVASION_REACTION_TICKS, bridge.getRuleEntry("bd_evasion_reaction_ticks").getRule());
+        assertSame(BetterDogsGameRules.BD_EVASION_REACTION_TICKS, bridge.getRuleEntry("evasionreactionticks").getRule());
+        assertSame(BetterDogsGameRules.BD_EVASION_LATERAL_IMPULSE, bridge.getRuleEntry("bd_evasion_lateral_impulse").getRule());
+        assertSame(BetterDogsGameRules.BD_EVASION_LATERAL_IMPULSE, bridge.getRuleEntry("evasionlateralimpulse").getRule());
+        assertSame(BetterDogsGameRules.BD_INTERCEPTOR_OWNER_HEALTH_THRESHOLD, bridge.getRuleEntry("bd_interceptor_owner_health_threshold").getRule());
+        assertSame(BetterDogsGameRules.BD_INTERCEPTOR_OWNER_HEALTH_THRESHOLD, bridge.getRuleEntry("interceptorownerhealththreshold").getRule());
     }
 
     @Test
@@ -243,25 +238,21 @@ public class CommandSuiteTest {
     }
 
     @Test
-    @SuppressWarnings("unchecked")
     public void testBrigadierExecutionStatusGetSetResetAndBoundsValidation() throws Exception {
-        Map<String, GameRules.Key<GameRules.BooleanValue>> boolMap =
-                (Map<String, GameRules.Key<GameRules.BooleanValue>>) getStaticField(BetterDogsCommand.class, "BOOL_MAP");
-        Map<String, GameRules.Key<GameRules.IntegerValue>> intMap =
-                (Map<String, GameRules.Key<GameRules.IntegerValue>>) getStaticField(BetterDogsCommand.class, "INT_MAP");
-        Map<String, Boolean> boolDefaults =
-                (Map<String, Boolean>) getStaticField(BetterDogsCommand.class, "BOOL_DEFAULTS");
-        Map<String, Integer> intDefaults =
-                (Map<String, Integer>) getStaticField(BetterDogsCommand.class, "INT_DEFAULTS");
+        GameRuleCommandBridge bridge = BetterDogsCommand.getBridge();
 
         PopulatedGameRules liveRules = new PopulatedGameRules();
-        for (Map.Entry<String, GameRules.Key<GameRules.BooleanValue>> entry : boolMap.entrySet()) {
-            boolean def = boolDefaults.getOrDefault(entry.getKey(), true);
-            liveRules.putBool(entry.getValue(), def);
-        }
-        for (Map.Entry<String, GameRules.Key<GameRules.IntegerValue>> entry : intMap.entrySet()) {
-            int def = intDefaults.getOrDefault(entry.getKey(), 0);
-            liveRules.putInt(entry.getValue(), def);
+        for (String key : bridge.getRegisteredKeys()) {
+            GameRuleCommandBridge.RuleEntry entry = bridge.getRuleEntry(key);
+            if (entry.getType() == GameRuleCommandBridge.Type.BOOLEAN) {
+                @SuppressWarnings("unchecked")
+                GameRules.Key<GameRules.BooleanValue> boolKey = (GameRules.Key<GameRules.BooleanValue>) entry.getRule();
+                liveRules.putBool(boolKey, (Boolean) entry.getDefaultValue());
+            } else if (entry.getType() == GameRuleCommandBridge.Type.INTEGER) {
+                @SuppressWarnings("unchecked")
+                GameRules.Key<GameRules.IntegerValue> intKey = (GameRules.Key<GameRules.IntegerValue>) entry.getRule();
+                liveRules.putInt(intKey, (Integer) entry.getDefaultValue());
+            }
         }
 
         List<String> messages = new ArrayList<>();
@@ -286,7 +277,9 @@ public class CommandSuiteTest {
         for (String[] pair : boolRules) {
             String canonical = pair[0];
             String alias = pair[1];
-            GameRules.Key<GameRules.BooleanValue> key = boolMap.get(canonical);
+            @SuppressWarnings("unchecked")
+            GameRules.Key<GameRules.BooleanValue> key =
+                    (GameRules.Key<GameRules.BooleanValue>) bridge.getRuleEntry(canonical).getRule();
             assertNotNull(key);
 
             assertEquals(1, dispatcher.execute("betterdogs set " + canonical + " false", opSource));
@@ -294,8 +287,9 @@ public class CommandSuiteTest {
 
             messages.clear();
             assertEquals(1, dispatcher.execute("betterdogs get " + alias, opSource));
-            assertTrue(messages.get(0).contains(canonical) && messages.get(0).contains("Disabled"),
-                    "Get via alias should display canonical name and Disabled: " + messages);
+            assertTrue(messages.get(0).contains("false"),
+                    "Get via alias should display false value: " + messages);
+            assertEquals(canonical, bridge.getRuleEntry(alias).getKey());
 
             assertEquals(1, dispatcher.execute("betterdogs set " + alias + " true", opSource));
             assertTrue(liveRules.getRule(key).get(), canonical + " must become true via alias");
@@ -332,7 +326,9 @@ public class CommandSuiteTest {
             String rule = intNames[i];
             int min = specs[i][0];
             int max = specs[i][1];
-            GameRules.Key<GameRules.IntegerValue> key = intMap.get(rule);
+            @SuppressWarnings("unchecked")
+            GameRules.Key<GameRules.IntegerValue> key =
+                    (GameRules.Key<GameRules.IntegerValue>) bridge.getRuleEntry(rule).getRule();
             assertNotNull(key);
 
             assertEquals(1, dispatcher.execute("betterdogs set " + rule + " " + min, opSource));
@@ -369,45 +365,51 @@ public class CommandSuiteTest {
     }
 
     @Test
-    @SuppressWarnings("unchecked")
     public void testNegativeParityEmptyGameRulesAndDeferredInit() throws Exception {
         List<String> messages = new ArrayList<>();
         CommandSourceStack emptyRulesSource = createSourceStack(createStubServer(new GameRules()), 2, messages);
 
-        // Empty GameRules has no registered keys: status and reset must NEVER throw NPE
-        assertEquals(1, dispatcher.execute("betterdogs status", emptyRulesSource));
-        assertEquals(1, dispatcher.execute("betterdogs reset", emptyRulesSource));
-        assertEquals(0, dispatcher.execute("betterdogs get bd_dog_genetics_enabled", emptyRulesSource));
-        assertEquals(0, dispatcher.execute("betterdogs set bd_dog_genetics_enabled false", emptyRulesSource));
-
-        // Verify ensureRulesPopulated recovers if command class was loaded before BetterDogsGameRules.init()
-        Field stormField = BetterDogsGameRules.class.getDeclaredField("BD_STORM_ANXIETY");
-        Field populatedField = BetterDogsCommand.class.getDeclaredField("populated");
-        populatedField.setAccessible(true);
         try {
-            stormField.set(null, null);
-            populatedField.setBoolean(null, false);
-            Method ensureMethod = BetterDogsCommand.class.getDeclaredMethod("ensureRulesPopulated");
-            ensureMethod.setAccessible(true);
-            ensureMethod.invoke(null);
-            // When BD_STORM_ANXIETY is null, populated remains false; once init() runs, register() populates all keys
-            assertFalse(populatedField.getBoolean(null));
+            // Empty GameRules has no registered keys: status, reset, get, and set must NEVER throw NPE
+            assertEquals(1, dispatcher.execute("betterdogs status", emptyRulesSource));
+            assertEquals(1, dispatcher.execute("betterdogs reset", emptyRulesSource));
+            assertEquals(1, dispatcher.execute("betterdogs get bd_dog_genetics_enabled", emptyRulesSource));
+            assertEquals(1, dispatcher.execute("betterdogs set bd_dog_genetics_enabled false", emptyRulesSource));
+
+            // Negative parity: unknown key, out-of-bounds int, and invalid boolean must return 0 cleanly
+            assertEquals(0, dispatcher.execute("betterdogs get non_existent_rule_xyz", emptyRulesSource));
+            assertEquals(0, dispatcher.execute("betterdogs set non_existent_rule_xyz true", emptyRulesSource));
+            assertEquals(0, dispatcher.execute("betterdogs set bd_dog_play_fight_chance 101", emptyRulesSource));
+            assertEquals(0, dispatcher.execute("betterdogs set bd_dog_play_fight_frequency -1", emptyRulesSource));
+            assertEquals(0, dispatcher.execute("betterdogs set bd_dog_genetics_enabled maybe", emptyRulesSource));
+        } finally {
+            BetterDogsCommand.getBridge().resetToDefaults(null);
+        }
+
+        // Verify ensureBridgeBound recovers if GameRules initializes after command class loading
+        GameRules.Key<GameRules.BooleanValue> registeredStorm = BetterDogsGameRules.BD_STORM_ANXIETY;
+        GameRules.Key<GameRules.BooleanValue> registeredHoover = BetterDogsGameRules.BD_HOOVER_QUIRK_ENABLED;
+        GameRules.Key<GameRules.IntegerValue> registeredInterceptor = BetterDogsGameRules.BD_INTERCEPTOR_OWNER_HEALTH_THRESHOLD;
+        assertNotNull(registeredStorm);
+        assertNotNull(registeredHoover);
+        assertNotNull(registeredInterceptor);
+        try {
+            BetterDogsGameRules.BD_STORM_ANXIETY = null;
+            BetterDogsGameRules.BD_HOOVER_QUIRK_ENABLED = null;
+            BetterDogsGameRules.BD_INTERCEPTOR_OWNER_HEALTH_THRESHOLD = null;
+            BetterDogsCommand.ensureBridgeBound();
+            assertNull(BetterDogsCommand.getBridge().getRuleEntry("bd_storm_anxiety").getRule(),
+                    "ensureBridgeBound() should reflect unbound handle when rule identity changes");
+
             BetterDogsGameRules.init();
-            BetterDogsCommand.register(new CommandDispatcher<>());
-            assertTrue(populatedField.getBoolean(null));
-            Map<String, GameRules.Key<GameRules.IntegerValue>> intMap =
-                    (Map<String, GameRules.Key<GameRules.IntegerValue>>) getStaticField(BetterDogsCommand.class, "INT_MAP");
-            assertNotNull(intMap.get("bd_max_scale_deviation"));
+            BetterDogsCommand.ensureBridgeBound();
+            assertSame(BetterDogsGameRules.BD_STORM_ANXIETY, BetterDogsCommand.getBridge().getRuleEntry("bd_storm_anxiety").getRule());
+            assertSame(BetterDogsGameRules.BD_HOOVER_QUIRK_ENABLED, BetterDogsCommand.getBridge().getRuleEntry("bd_hoover_quirk_enabled").getRule());
+            assertNotNull(BetterDogsCommand.getBridge().getRuleEntry("bd_max_scale_deviation").getRule());
         } finally {
             BetterDogsGameRules.init();
-            BetterDogsCommand.register(new CommandDispatcher<>());
+            BetterDogsCommand.ensureBridgeBound();
         }
-    }
-
-    private static Object getStaticField(Class<?> clazz, String name) throws Exception {
-        Field f = clazz.getDeclaredField(name);
-        f.setAccessible(true);
-        return f.get(null);
     }
 
     private static CommandSourceStack createSourceStack(MinecraftServer server, int permLevel, List<String> captured) {
@@ -432,7 +434,38 @@ public class CommandSuiteTest {
                 return false;
             }
         };
-        return new CommandSourceStack(source, Vec3.ZERO, Vec2.ZERO, null, permLevel, "TestOp", Component.literal("TestOp"), server, null);
+        ServerLevel level = createStubServerLevel(server, server != null ? server.getGameRules() : null);
+        return new CommandSourceStack(source, Vec3.ZERO, Vec2.ZERO, level, permLevel, "TestOp", Component.literal("TestOp"), server, null);
+    }
+
+    private static StubServerLevel createStubServerLevel(MinecraftServer server, GameRules rules) {
+        try {
+            StubServerLevel level = (StubServerLevel) UNSAFE.allocateInstance(StubServerLevel.class);
+            level.server = server;
+            level.rules = rules;
+            return level;
+        } catch (InstantiationException e) {
+            throw new IllegalStateException("Failed to allocate StubServerLevel", e);
+        }
+    }
+
+    private static final class StubServerLevel extends ServerLevel {
+        MinecraftServer server;
+        GameRules rules;
+
+        private StubServerLevel() {
+            super(null, null, null, null, null, null, null, false, 0L, null, false, null);
+        }
+
+        @Override
+        public GameRules getGameRules() {
+            return this.rules;
+        }
+
+        @Override
+        public MinecraftServer getServer() {
+            return this.server;
+        }
     }
 
     private static StubMinecraftServer createStubServer(GameRules rules) {

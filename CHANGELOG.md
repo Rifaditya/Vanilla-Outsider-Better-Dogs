@@ -1,5 +1,14 @@
 # Changelog - Vanilla Outsider: Better Dogs (MC 1.20.1)
 
+## [1.7.37+1.20.1] - 2026-12-03
+
+### Changed
+- **DasikLibrary Command Framework v2 Migration (`BetterDogsCommand`, `CommandSuggestionsHelper`, `BetterDogs`, `BetterDogsFabric`, `BetterDogsNeoForge`) (BL-BD-023)**:
+  - Migrated `/betterdogs` and `/bd` to `DasikLibrary` (`>= 1.5.0+1.20.1`) `ModCommandDispatcher.registerSuite`, `UniversalCommandRegistry`, and `GameRuleCommandBridge` with synchronized `ensureBridgeBound()` re-binding across all 102 canonical GameRules (31 booleans including unified `bd_horn_commands_enabled`, 71 integers) and all 18 camelCase/short aliases.
+  - Wired `BetterDogsCommand.registerSuite()` into common `BetterDogs.init()` right after `BetterDogsGameRules.init()` and removed duplicate loader-specific `CommandRegistrationCallback` / `RegisterCommandsEvent` listeners from `BetterDogsFabric` and `BetterDogsNeoForge`.
+  - Enabled `withStrictBounds(true)` preserving all 9 bounded integer ranges alongside unbounded rules and negative personality defaults (`bd_aggressive_health = -10`, `bd_paci_speed_percent = -10`), and unified `CommandSuggestionsHelper` onto `BetterDogsCommand.getBridge()`.
+  - Preserved interactive `BetterDogsCommandHelpBuilder` click-to-suggest help/root hints, `BetterDogsSupportFooter`, 4-category null-safe `/betterdogs status`, and `/betterdogs inspect <targets>` with zero `DasikSupportHelper`, Fabric, or client imports in `common`.
+
 ## [1.7.36+1.20.1] - 2026-12-02
 
 ### Improved

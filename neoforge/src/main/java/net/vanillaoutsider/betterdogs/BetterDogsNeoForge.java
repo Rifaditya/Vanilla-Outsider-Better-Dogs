@@ -3,14 +3,12 @@ package net.vanillaoutsider.betterdogs;
 
 import net.minecraft.world.InteractionResult;
 import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.IExtensionPoint;
 import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.network.NetworkConstants;
-import net.vanillaoutsider.betterdogs.command.BetterDogsCommand;
 import net.vanillaoutsider.betterdogs.util.DogCommandManager;
 
 @Mod("better_dogs")
@@ -21,11 +19,6 @@ public class BetterDogsNeoForge {
         MinecraftForge.EVENT_BUS.register(this);
         ModLoadingContext.get().registerExtensionPoint(IExtensionPoint.DisplayTest.class,
                 () -> new IExtensionPoint.DisplayTest(() -> NetworkConstants.IGNORESERVERONLY, (remote, isServer) -> true));
-    }
-
-    @SubscribeEvent
-    public void onRegisterCommands(RegisterCommandsEvent event) {
-        BetterDogsCommand.register(event.getDispatcher());
     }
 
     @SubscribeEvent

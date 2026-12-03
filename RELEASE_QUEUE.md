@@ -5,6 +5,7 @@ Open this file in your editor and change `[ ]` to `[x]` when you publish a versi
 
 ## 🚀 Published & Backlog Queue
 
+- [ ] **Better Dogs 1.7.37+1.20.1** [Fabric + Forge] - Migrate `/betterdogs` & `/bd` Command Suite to DasikLibrary v2 (`ModCommandDispatcher` / `GameRuleCommandBridge`) *(Requires DasikLibrary >= 1.5.0)* (BL-BD-023)
 - [ ] **Better Dogs 1.7.36+1.20.1** [Fabric + Forge] - Interactive Click-to-Suggest `/betterdogs` & `/bd` Help Commands, Root Hint & Support Footer (BL-BD-066)
 - [ ] **Better Dogs 1.7.35+1.20.1** [Fabric + Forge] - Clarify Low-Health (< 30% HP) Trigger in YACL Flee Chance Descriptions (en_us & id_id) (BL-BD-065)
 - [ ] **Better Dogs 1.7.34+1.20.1** [Fabric + Forge] - Make Hoover Ground-Food Quirk Rare (~12.3%), Tamed-Only & GameRule-Toggleable (BL-BD-072, @UnderscoreNash / GitHub Issue #15)

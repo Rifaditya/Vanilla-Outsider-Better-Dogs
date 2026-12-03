@@ -1,5 +1,15 @@
 # Better Dogs - Historical Changelog
 
+## [1.7.37+1.20.1] - 2026-12-03
+
+### Changed
+- **DasikLibrary Command Framework v2 Migration ([BL-BD-023])**:
+  - Upgraded `dasik_library_version` to `1.5.0+1.20.1` (`"dasik-library": ">=1.5.0"` in `fabric.mod.json` and `versionRange="[1.5.0,)"` in both `mods.toml` and `neoforge.mods.toml`, plus `BetterDogsAllVersionSidednessContractTest`).
+  - Replaced manual `BOOL_MAP`/`INT_MAP`/`INT_BOUNDS` dispatch and duplicate Brigadier boilerplate in `BetterDogsCommand` with `ModCommandDispatcher.registerSuite("betterdogs", ...)` backed by `UniversalCommandRegistry` and a re-bindable `synchronized ensureBridgeBound()` `GameRuleCommandBridge` tracking `BD_STORM_ANXIETY`, `BD_HOOVER_QUIRK_ENABLED`, and `BD_INTERCEPTOR_OWNER_HEALTH_THRESHOLD`.
+  - Wired `BetterDogsCommand.registerSuite()` into `BetterDogs.init()` across both Fabric and Forge and removed redundant `CommandRegistrationCallback` / `RegisterCommandsEvent` listeners from `BetterDogsFabric` and `BetterDogsNeoForge`.
+  - Registered all 31 boolean (including unified `bd_horn_commands_enabled`) and 71 integer `GameRules.Key<T>` entries with `withStrictBounds(true)`, all 9 explicit `INT_BOUNDS` ranges, all 18 camelCase aliases, `BetterDogsCommandHelpBuilder` root hint and help builder, `BetterDogsSupportFooter`, 4-category null-safe `buildStatusMessage`, and `inspect` subcommand.
+  - Slimmed `CommandSuggestionsHelper` into a single-source facade delegating to `BetterDogsCommand.getBridge()`, and updated `CommandSuiteTest` with `StubServerLevel` live `GameRules` wiring and `BL-BD-023` negative parity assertions.
+
 ## [1.7.36+1.20.1] - 2026-12-02
 
 ### Improved
