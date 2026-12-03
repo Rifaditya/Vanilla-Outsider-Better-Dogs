@@ -1,5 +1,14 @@
 # Better Dogs History & Concept Changelog
 
+## [5.7.37+26.2] - 2026-12-03
+
+### Changed
+- **DasikLibrary Command Framework v2 Migration ([BL-BD-023])**:
+  - Upgraded `dasik_library_version` to `1.14.0` (`"dasik-library": ">=1.14.0"` in `fabric.mod.json` and `BetterDogs.java` crash guard) and added `MavenCentralLWJGL` (`https://libraries.minecraft.net/`) in `build.gradle` for Mojang-hosted LWJGL builds under Loom 1.15.5.
+  - Replaced manual `BOOL_MAP`/`INT_MAP` dispatch and duplicate Brigadier boilerplate in `BetterDogsCommand` with `ModCommandDispatcher.registerSuite("betterdogs", ...)` backed by `UniversalCommandRegistry` and a re-bindable `synchronized ensureBridgeBound()` `GameRuleCommandBridge` tracking `BD_STORM_ANXIETY` and `BD_HOOVER_QUIRK_ENABLED`.
+  - Registered all 33 boolean and 77 integer GameRules with `withStrictBounds(true)`, namespace/prefix `withKeyNormalizer(...)`, camelCase/short aliases, `BetterDogsCommandHelpBuilder` root hint and help builder, `BetterDogsSupportFooter`, 4-category null-safe `buildStatusMessage`, `inspect`, and `BD_DEBUGGING`-gated `debug` subcommands.
+  - Slimmed `CommandSuggestionsHelper` into a single-source facade delegating to `BetterDogsCommand.getBridge()`, unifying `bd_horn_commands_enabled` into tab-completion suggestions, and added `BL-BD-023` strict-bounds and `ensureBridgeBound()` re-binding assertions in `CommandSuiteTest`.
+
 ## [5.7.36+26.2] - 2026-12-02
 
 ### Improved

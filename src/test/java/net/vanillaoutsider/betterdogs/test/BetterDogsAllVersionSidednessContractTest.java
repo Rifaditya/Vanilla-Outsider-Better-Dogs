@@ -184,7 +184,7 @@ public class BetterDogsAllVersionSidednessContractTest {
         Path mainPath = root.resolve("src/main/java/net/vanillaoutsider/betterdogs/BetterDogs.java");
         String mainContent = Files.readString(mainPath, StandardCharsets.UTF_8);
         assertFalse(mainContent.contains("1.7.4"), "BetterDogs.java must not contain stale 1.7.4 version guard text");
-        assertTrue(mainContent.contains("1.12.0"), "BetterDogs.java must reference DasikLibrary 1.12.0");
+        assertTrue(mainContent.contains("1.14.0"), "BetterDogs.java must reference DasikLibrary 1.14.0");
 
         String[] legacyPaths = {
             "src/main/java/net/vanillaoutsider/betterdogs/compat/jade/BetterDogsHealthElement.java",

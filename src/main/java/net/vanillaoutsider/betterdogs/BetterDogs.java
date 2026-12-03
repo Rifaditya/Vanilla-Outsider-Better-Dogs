@@ -101,7 +101,7 @@ public class BetterDogs implements ModInitializer {
         try {
             Class.forName("net.dasik.social.api.config.ConfigHelper");
         } catch (ClassNotFoundException e) {
-            net.minecraft.CrashReport report = net.minecraft.CrashReport.forThrowable(e, "Better Dogs: DasikLibrary version mismatch! Requires version 1.12.0 or higher. Please update your mods.");
+            net.minecraft.CrashReport report = net.minecraft.CrashReport.forThrowable(e, "Better Dogs: DasikLibrary version mismatch! Requires version 1.14.0 or higher. Please update your mods.");
             throw new net.minecraft.ReportedException(report);
         }
 
@@ -126,7 +126,7 @@ public class BetterDogs implements ModInitializer {
         var ignored = WOLF_DATA;
 
         // Register Commands
-        net.vanillaoutsider.betterdogs.command.BetterDogsCommand.register();
+        net.vanillaoutsider.betterdogs.command.BetterDogsCommand.registerSuite();
 
         // Register Hive Mind Social Events (V3.1) - Migrated to DasikLibrary
         SocialEventRegistry.register(new net.vanillaoutsider.betterdogs.scheduler.events.WanderlustDogEvent());

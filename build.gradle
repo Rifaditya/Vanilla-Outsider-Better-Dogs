@@ -12,6 +12,12 @@ base {
 }
 
 repositories {
+    // Prevent Loom's forceLWJGLFromMavenCentral() exclusiveContent filter from blocking
+    // Mojang-hosted custom LWJGL builds (e.g. lwjgl-freetype:3.4.1-mojang-2.15.0.3)
+    maven {
+        name = "MavenCentralLWJGL"
+        url = "https://libraries.minecraft.net/"
+    }
     maven { url = "https://maven.fabricmc.net/" }
     maven { url = "https://maven.terraformersmc.com/releases/" }
     maven { url = "https://maven.shedaniel.me/" }
