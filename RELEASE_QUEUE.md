@@ -137,7 +137,7 @@ Open this file in your editor and change `[ ]` to `[x]` when you publish a versi
 - [ ] **`1.0.6+1.21.1`** (2026-08-14) - 💥 Taming Crash Fix (NoSuchMethodError): Replaced wolf.level() with wolf.getRandom().
 - [x] **`1.0.5+1.21.1`** (2026-08-14) - Proactive AggressiveTargetGoal (NearestAttackableTargetGoal<Monster>).
 - [ ] **`1.0.4+1.21.1`** (2026-08-13) - Entity AI Goal Registration (Wolf.registerGoals).
-- [x] **`1.0.3+1.21.1`** (2026-08-13) - Mixin Injection Safety.
+- [x] **`1.0.3+1.21.1`** (2026-08-13) - Mixin Injection Safety. (PRE-ARCHIVE HISTORICAL)
 - [x] **`1.0.2+1.21.1`** (2026-08-13) - Personality Combat AI & Target Selection (PersonalityTargetGoal).
 - [x] **`1.0.1+1.21.1`** (2026-08-13) - Personality Follow & Teleport AI System (PersonalityFollowOwnerGoal).
 - [ ] **`1.0.0+1.21.1`** (2026-08-13) - Initial subproject setup for Minecraft 1.21.1.
