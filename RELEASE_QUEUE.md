@@ -143,6 +143,6 @@ Open this file in your editor and change `[ ]` to `[x]` when you publish a versi
 - [ ] **`1.0.5+1.20.1`** (2026-08-13) - Entity AI Goal Registration (Wolf.registerGoals).
 - [x] **`1.0.4+1.20.1`** (2026-08-13) - Personality Combat AI & Target Selection Rules (PersonalityTargetGoal).
 - [x] **`1.0.3+1.20.1`** (2026-08-13) - Personality Follow & Teleport AI System (PersonalityFollowOwnerGoal).
-- [x] **`1.0.2+1.20.1`** (2026-08-11) - One-Time Tame Notification.
+- [x] **`1.0.2+1.20.1`** (2026-08-11) - One-Time Tame Notification. (PRE-ARCHIVE HISTORICAL)
 - [ ] **`1.0.1+1.20.1`** (2026-08-11) - Distinct Tame Particles.
-- [x] **`1.0.0+1.20.1`** (2026-08-11) - Initial project scaffolding for Minecraft 1.20.1.
+- [x] **`1.0.0+1.20.1`** (2026-08-11) - Initial project scaffolding for Minecraft 1.20.1. (PRE-ARCHIVE HISTORICAL)
