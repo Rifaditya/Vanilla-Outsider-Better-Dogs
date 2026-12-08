@@ -1,23 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 128 128">
-  <!-- VO: Better Dogs | Dasik Studio Vector Icon -->
+  <!-- VO: Better Dogs | Dasik Studio Keyword Icon -->
   <rect width="128" height="128" fill="#2A2C2E"/>
+  <rect x="7" y="7" width="114" height="114" rx="12" fill="none" stroke="#35383C" stroke-width="3"/>
   
-  <!-- Pointed Minecraft-proportioned wolf ears -->
-  <polygon points="28,36 33,17 48,36" fill="#A7AFB9"/>
-  <polygon points="80,36 95,17 100,36" fill="#A7AFB9"/>
-  <!-- Main head square -->
-  <rect x="28" y="35" width="72" height="60" rx="3" fill="#FFFFFF"/>
-  <!-- Eyes -->
-  <rect x="38" y="50" width="9" height="9" fill="#2A2C2E"/>
-  <rect x="81" y="50" width="9" height="9" fill="#2A2C2E"/>
-  <!-- Snout block -->
-  <rect x="46" y="64" width="36" height="24" rx="2" fill="#A7AFB9"/>
-  <!-- Nose -->
-  <rect x="57" y="66" width="14" height="9" rx="1.5" fill="#2A2C2E"/>
-  <!-- Collar band -->
-  <rect x="34" y="96" width="60" height="10" rx="2" fill="#A7AFB9"/>
-  <!-- Small heart badge at top center -->
-  <path d="M64 28 L56 20 C53 17 55 12 59 12 C61.5 12 63 13.5 64 15 C65 13.5 66.5 12 69 12 C73 12 75 17 72 20 Z" fill="#FFFFFF"/>
-
+  <!-- Collection prefix pill -->
+  <rect x="34" y="18" width="60" height="22" rx="4" fill="#E6E9EE"/>
+  <text x="64" y="34" text-anchor="middle" font-family="'Segoe UI', 'Arial Black', Arial, sans-serif" font-weight="900" font-size="14" letter-spacing="1.5" fill="#2A2C2E">VO:</text>
+  <text x="64" y="87" text-anchor="middle" font-family="'Segoe UI', 'Arial Black', Arial, sans-serif" font-weight="900" font-size="31" letter-spacing="-0.8" fill="#FFFFFF">DOGS</text>
+  <rect x="26" y="108" width="76" height="3.5" rx="1.5" fill="#A7AFB9" opacity="0.6"/>
 </svg>
