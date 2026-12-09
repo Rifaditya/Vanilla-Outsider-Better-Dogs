@@ -1,10 +1,13 @@
 <p align="center">
     <a href="https://discord.gg/EV99bgAFqb"><img src="https://img.shields.io/badge/Discord-Join_Community-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Join Discord"></a>
     <a href="https://modrinth.com/mod/fabric-api"><img src="https://img.shields.io/badge/Requires-Fabric_API-blue?style=for-the-badge&logo=fabric" alt="Requires Fabric API"></a>
+    <a href="https://neoforged.net"><img src="https://img.shields.io/badge/Supports-NeoForge-orange?style=for-the-badge" alt="Supports NeoForge"></a>
+    <a href="https://neoforged.net"><img src="https://img.shields.io/badge/Supports-NeoForge-orange?style=for-the-badge" alt="Supports NeoForge"></a>
+    <a href="https://neoforged.net"><img src="https://img.shields.io/badge/Supports-NeoForge-orange?style=for-the-badge" alt="Supports NeoForge"></a>
     <a href="https://modrinth.com/mod/dasik-library"><img src="https://img.shields.io/badge/Requires-Dasik_Library-purple?style=for-the-badge" alt="Requires Dasik Library"></a>
-    <img src="https://img.shields.io/badge/Language-Java_25-orange?style=for-the-badge&logo=java" alt="Java 25">
+    <img src="https://img.shields.io/badge/Language-Java-orange?style=for-the-badge&logo=java" alt="Java">
     <img src="https://img.shields.io/badge/License-GPLv3-green?style=for-the-badge" alt="License">
-    <img src="https://img.shields.io/badge/Minecraft-26.2+-brightgreen?style=for-the-badge" alt="Minecraft 26.2+">
+    <img src="https://img.shields.io/badge/Minecraft-1.20.1_--_26.3+-brightgreen?style=for-the-badge" alt="Minecraft 1.20.1 – 26.3+">
 </p>
 
 # 🐕 Better Dogs
@@ -16,7 +19,11 @@ Every Minecraft player knows the pain: you spend hours finding and taming a wolf
 Part of the **Vanilla Outsider Collection** — modern mods designed to refine and elevate the vanilla Minecraft experience.
 
 > [!NOTE]
-> **1 Jar 1 Version Policy:** I build **1 dedicated JAR for each Minecraft version** (e.g. MC 26.2, MC 26.3). Please download the exact build that matches your Minecraft installation.
+> **1 Jar 1 Version Policy:** I build **1 dedicated JAR for each Minecraft version** (e.g. MC 1.20.1, MC 1.21.1, MC 1.21.11, MC 26.1.2, MC 26.2, MC 26.3). Please download the exact build that matches your Minecraft installation.
+>
+> **Dependency Notice:**
+> - **Modern Era (MC 26.x+):** Requires **Fabric API** AND [**Dasik Library**](https://modrinth.com/mod/dasik-library) `>=1.9.0`.
+> - **Legacy & Transitional Eras (MC 1.20.1, MC 1.21.x):** Self-contained builds requiring only **Fabric API**.
 
 ---
 
@@ -48,9 +55,9 @@ Shift-Right-Click (**Sneak + Right-Click**) your tamed wolf with a **Bone** in y
 
 - **Posture Preservation**: Seated wolves remain sitting in a stationary sentry posture at their guard post without breaking posture.
 - **Personality Patrol Styles**:
-  - **Aggressive**: Active polygon perimeter sweep patrolling up to 8 blocks around the post.
-  - **Normal**: Radial sweeps up to 6 blocks, returning to the center.
-  - **Pacifist**: Tight orbital circular sweeps within 4 blocks.
+  - **Aggressive**: Active polygon perimeter sweep patrolling up to 12 blocks around the post.
+  - **Normal**: Radial sweeps (patrol disabled by default — range `0`).
+  - **Pacifist**: Tight orbital circular sweeps within 3 blocks.
 - **Watchdog Alarms & Threat Pointing**: When hostile mobs approach a Pacifist guard, the dog stands, freezes, looks directly at the closest monster, emits directional red dust particles, and growls according to its unique sound variant.
 
 <p align="center">
@@ -112,13 +119,36 @@ Every wolf features continuous, genetics-driven body scaling (70% to 145%) utili
 
 ---
 
+### 🐕 Harmless Pack Play Sparring AI Suite
+Tamed dogs within the same pack can now engage in natural, non-lethal play fighting and social hierarchy dynamics:
+
+- 🤼 **Playful Sparring Rounds**: Co-owned dogs of the same pack initiate gentle sparring sessions featuring playful circles, dynamic pouncing, and tail wagging. Play fighting is completely non-lethal and never causes death.
+- 🐺 **Adult Hierarchy Correction Snap**: Calm adult pack members deliver a gentle discipline snap (0 damage to puppies with a gentle growl, 0.5 hearts to adults) when overly energetic packmates pounce repeatedly (3–5 times). This immediately calms the room, silences alerts, and suppresses retaliation feuds.
+- ⏱️ **Play Timeout Penalties**: Disciplined dogs receive a 10-minute timeout penalty (`betterdogs:bd_play_penalty_minutes`), adopting a subdued tail posture and emitting gentle submissive whines when petted.
+- 🍖 **Comforting Treat Soothing**: Feeding a disciplined dog comforting treats (bones, cooked or raw meats) soothes their mood, reducing their timeout penalty by 10% per treat.
+- 👥 **Pack Audience Spectating**: Nearby packmate dogs within 6 blocks pause to spectate sparring matches with excited tail wags.
+
+---
+
 ### 🛡️ Smart Survival AI
 - **Cliff Safety**: Wolves detect fatal falls (>3 blocks) and ledge edges, halting dangerous chases.
 - **Hazard Avoidance**: Intelligently paths around lava, fire, drowning hazards, and **Magma Blocks**.
 - **Wolf-on-Wolf Collision Push Safety**: When colliding with a packmate perched near a cliff or hazard, wolves immediately halt navigation to avoid pushing them into danger.
-- **Fire Survival AI**: Burning wolves break their sitting posture in an emergency and sprint at 1.4x speed toward the nearest water body within 16 blocks to extinguish themselves.
-- **Creeper Blast Evasion**: Tamed dogs detect swelling creepers and sprint radially away at 1.5x speed.
+- **Fire Survival AI**: Burning wolves break their sitting posture in an emergency and sprint toward the nearest water body within 16 blocks to extinguish themselves.
+- **Creeper Blast Evasion**: Tamed dogs detect swelling creepers and sprint radially away at speed.
 - **Scaled Whimpering**: Low-health whimpering dynamically scales to `< 50% max HP` (preventing healthy runts from constant crying).
+
+---
+
+### 💥 Canine Explosive Reflex & Ballistic Evasion
+- **Canine Explosive Reflex** (`betterdogs:bd_canine_explosive_reflex_enabled`): Dogs detect imminent explosions and hazards within a configurable radius (default 14 blocks) and flee at 170% speed.
+- **Ballistic Evasion Reflex** (`betterdogs:bd_ballistic_evasion_enabled`): Tamed wolves react to incoming projectiles within a configurable reaction window (default 20 ticks) and dodge with a lateral impulse.
+- **Ballistic Interceptor** (`betterdogs:bd_projectile_intercept`): Loyal dogs intercept projectiles aimed at their owner when the owner's health drops below a threshold (default 10 hearts).
+
+---
+
+### 📯 Goat Horn Command System
+- **Horn Commands** (`betterdogs:bd_horn_commands_enabled`): Blow a Goat Horn to broadcast commands to all tamed wolves within range (default 64 blocks). Dogs navigate to the horn-call target position for a configurable duration (default 600 ticks).
 
 ---
 
@@ -160,9 +190,9 @@ Wild wolf packs roam as organized units led by an Alpha leader:
 
 | Personality | Base HP Offset | Speed Modifier | Damage Modifier | Follow Distance | Low-HP Flee Chance | Patrol Pattern | Patrol Particles |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- | :--- |
-| **Aggressive** 💢 | `-10 HP` | `+15%` | `-15%` | `10 blocks` | `10%` | Perimeter Sweep (8m) | Pure Red (`0xFF3333`) |
-| **Pacifist** ❤️ | `+20 HP` | `-10%` | `+15%` | `6 blocks` | `100%` | Orbital Sweep (4m) | Teal / Green (`0x00FF88`) |
-| **Normal** ✨ | `+0 HP` | `+0%` | `+0%` | `10 blocks` | `50%` | Radial Sentry (6m) | Golden Yellow (`0xFFD700`) |
+| **Aggressive** 💢 | `-10 HP` | `+15%` | `-15%` | `10 blocks` | `10%` | Perimeter Sweep (12m) | Pure Red (`0xFF3333`) |
+| **Pacifist** ❤️ | `+20 HP` | `-10%` | `+15%` | `6 blocks` | `100%` | Orbital Sweep (3m) | Teal / Green (`0x00FF88`) |
+| **Normal** ✨ | `+0 HP` | `+0%` | `+0%` | `10 blocks` | `50%` | Radial Sentry (disabled) | Golden Yellow (`0xFFD700`) |
 
 ### 🧬 Breeding Genetics Inheritance Matrix
 
@@ -212,12 +242,19 @@ All commands are registered under `/betterdogs` (alias `/bd`) and support rich t
 | **Behavior** | `betterdogs:bd_storm_anxiety` | `true` | Boolean | Enables thunderstorm trembling and whimpering. |
 | **Behavior** | `betterdogs:bd_zoomies_enabled` | `true` | Boolean | Enables morning and rainfall sprint zoomies. |
 | **Behavior** | `betterdogs:bd_fetch_enabled` | `true` | Boolean | Enables stick fetch games. |
-| **Guard** | `betterdogs:bd_guard_patrol_range_aggressive` | `8` | Integer | Patrol radius for Aggressive guard dogs (blocks). |
-| **Guard** | `betterdogs:bd_guard_patrol_range_normal` | `6` | Integer | Patrol radius for Normal guard dogs (blocks). |
-| **Guard** | `betterdogs:bd_guard_patrol_range_pacifist` | `4` | Integer | Patrol radius for Pacifist guard dogs (blocks). |
+| **Guard** | `betterdogs:bd_guard_patrol_range_aggressive` | `12` | Integer | Patrol radius for Aggressive guard dogs (blocks). |
+| **Guard** | `betterdogs:bd_guard_patrol_range_normal` | `0` | Integer | Patrol radius for Normal guard dogs (blocks, 0 = disabled). |
+| **Guard** | `betterdogs:bd_guard_patrol_range_pacifist` | `3` | Integer | Patrol radius for Pacifist guard dogs (blocks). |
 | **Genetics** | `betterdogs:bd_wolf_litter_max_size` | `4` | Integer | Maximum puppy count in a single litter (1–4). |
 | **Scale** | `betterdogs:bd_wolf_min_scale_percent` | `70` | Integer | Minimum scale percentage (70%). |
 | **Scale** | `betterdogs:bd_wolf_max_scale_percent` | `145` | Integer | Maximum scale percentage (145%). |
+| **Social** | `betterdogs:bd_dog_play_fighting` | `true` | Boolean | Enables playful non-lethal pack sparring between tamed dogs. |
+| **Social** | `betterdogs:bd_play_penalty_minutes` | `10` | Integer | Duration of submissive timeout penalty after discipline snap (minutes). |
+| **Reflex** | `betterdogs:bd_canine_explosive_reflex_enabled` | `true` | Boolean | Enables hazard/explosion flee reflex. |
+| **Reflex** | `betterdogs:bd_ballistic_evasion_enabled` | `true` | Boolean | Enables projectile evasion dodge reflex. |
+| **Reflex** | `betterdogs:bd_projectile_intercept` | `true` | Boolean | Dogs intercept projectiles aimed at their owner. |
+| **Horn** | `betterdogs:bd_horn_commands_enabled` | `true` | Boolean | Enables Goat Horn broadcast commands. |
+| **Horn** | `betterdogs:bd_horn_command_range` | `64` | Integer | Range in blocks for Horn command broadcast. |
 
 ---
 
@@ -236,11 +273,15 @@ Master every interaction in Better Dogs with this comprehensive operational play
 ### 3. Selective Breeding & Litter Genetics
 - Feed meat to two tamed wolves. Litters produce 1–4 puppies. Puppies inherit parental scale and personality with a small chance of mutation. Outcrossing prevents inbreeding debuffs.
 
-### 4. Reading Audio Cues & Whining
+### 4. Pack Play Sparring & Discipline Dynamics
+- Allow tamed packmates to roam freely together to watch them engage in harmless sparring rounds and playful pouncing.
+- Overly energetic dogs will receive a calming discipline snap from adult packmates. If disciplined, comfort them with bones or meats to accelerate their timeout recovery by 10% per treat!
+
+### 5. Reading Audio Cues & Whining
 - Whimpering only triggers when health falls below **50% of the dog's maximum HP**. Feed meat to restore health.
 - Under a full moon, enjoy the ambient chorus of nocturnal pack howling.
 
-### 5. In-Game Configuration
+### 6. In-Game Configuration
 - Open **World Settings &rarr; Edit Game Rules** to browse all Better Dogs settings in a dedicated folder, or use `/betterdogs set <rule> <value>` in-game.
 
 ---
@@ -258,7 +299,7 @@ If you enjoy **Better Dogs**, these companion mods from the **Vanilla Outsider &
 ---
 
 ### 💬 Join the Community & Get Support
-Looking for help, want to test early beta builds, or vote on upcoming features? Join our official Discord community!
+Looking for help, want to test early beta builds, or vote on upcoming features? Join my official Discord community!
 <p align="center">
   <a href="https://discord.gg/EV99bgAFqb">
     <img src="https://img.shields.io/badge/💬_Discord-Join_Community-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Join Official Discord">
@@ -289,10 +330,7 @@ If you enjoy **Better Dogs** and the **Vanilla Outsider Collection**, consider f
 | **Creator / Author** | **Dasik** (Rifaditya) |
 | **Community** | [Official Discord](https://discord.gg/EV99bgAFqb) |
 | **Collection** | Vanilla Outsider |
-| **License** | [GNU General Public License v3.0 (GPLv3)](https://www.gnu.org/licenses/gpl-3.0.html) |
-| **Source Code** | [GitHub - Rifaditya/Vanilla-Outsider-Better-Dogs](https://github.com/Rifaditya/Vanilla-Outsider-Better-Dogs) |
-| **Issue Tracker** | [GitHub Issues](https://github.com/Rifaditya/Vanilla-Outsider-Better-Dogs/issues) |
-| **Documentation / Wiki** | [GitHub Wiki](https://github.com/Rifaditya/Vanilla-Outsider-Better-Dogs/wiki) |
+| **Documentation / Wiki** | [**Official Docs & Wiki**](https://dasik-mc-studio.pages.dev/vanilla-outsider-better-dogs/) *(Main)* \| [GitHub Wiki](https://github.com/Rifaditya/Vanilla-Outsider-Better-Dogs/wiki) *(Alternative / 11 Languages)* |
 
 > [!IMPORTANT]
 > **📦 Modpack Permissions & Distribution:**<br>
