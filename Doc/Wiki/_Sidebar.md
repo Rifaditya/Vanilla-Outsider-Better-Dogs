@@ -27,4 +27,4 @@
 
 ---
 
-<sub>Author: **Dasik (Rifaditya)** | License: **GPL-3.0**</sub>
+<sub>Author: **Dasik (Rifaditya)** | License: **DSRL-1.0**</sub>
