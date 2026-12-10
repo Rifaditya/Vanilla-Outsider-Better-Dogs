@@ -141,7 +141,7 @@ Better Dogs uses the **Native Minecraft Game Rules** system. All 50+ mod paramet
 
 ## 👤 Credits & Support
 - **Creator**: DasikIgaijin (Vanilla Outsider Collection)
-- **License**: GNU GPLv3
+- **License**: [DSRL v1.0](https://rifaditya.github.io/DSRL/license.html)
 - **Source Code**: [GitHub Repository](https://github.com/Rifaditya/Vanilla-Outsider-Better-Dogs)
 - **Support Me**: [Ko-fi](https://ko-fi.com/dasikigaijin)
 

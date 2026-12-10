@@ -1,4 +1,3 @@
-// Copyright (C) 2026 Dasik (Rifaditya) | GNU GPLv3
 // Verified against: Minecraft 26.3
 package net.vanillaoutsider.betterdogs;
 
@@ -121,8 +120,8 @@ public class BallisticEvasionGoalTest {
         List<String> lines = Files.readAllLines(goalPath);
         assertFalse(lines.isEmpty(), "AvoidGhastFireballGoal.java must not be empty");
 
-        assertEquals("// Copyright (C) 2026 Dasik (Rifaditya) | GNU GPLv3", lines.get(0).trim(),
-                "Must feature exact single-line GPLv3 license header");
+        assertFalse((lines.get(0).trim()).startsWith("// Copyright") || (lines.get(0).trim()).contains("GNU GPLv3"),
+                "Must omit stale per-file copyright/license header");
 
         assertTrue(lines.size() <= 300,
                 "AvoidGhastFireballGoal must adhere to the ~300 LOC ceiling law (currently: " + lines.size() + " LOC)");
