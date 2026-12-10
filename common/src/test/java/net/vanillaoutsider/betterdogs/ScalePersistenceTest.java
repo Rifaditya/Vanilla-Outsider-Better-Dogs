@@ -1,4 +1,3 @@
-// Copyright (C) 2026 Dasik (Rifaditya) | GNU GPLv3
 // Verified against: Minecraft 26.1.2
 package net.vanillaoutsider.betterdogs;
 
@@ -468,7 +467,7 @@ class ScalePersistenceTest {
                 "WolfPersistentData.setScale must sanitize invalid scales");
 
         for (String src : List.of(spawnSrc, breedingSrc, socialSrc, inbreedingSrc, cureSrc, persistentSrc)) {
-            assertTrue(src.contains("GNU GPLv3"), "Missing GNU GPLv3 header");
+            assertFalse(src.contains("GNU" + " GPLv3"), "Stale GNU GPLv3 header");
             assertFalse(src.contains("import net.minecraft.client."), "Server-side safety violation: client import");
             assertFalse(src.contains("import com.mojang.blaze3d."), "Server-side safety violation: blaze3d import");
         }

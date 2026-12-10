@@ -1,4 +1,3 @@
-// Copyright (C) 2026 Dasik (Rifaditya) | GNU GPLv3
 // Verified against: Minecraft 26.1.2 Multi-Loader Specification
 package net.vanillaoutsider.betterdogs.e2e.tier1;
 
@@ -106,8 +105,8 @@ public class Tier1_01_MultiLoaderIsolationTest {
                 for (Path javaFile : javaFiles) {
                     List<String> lines = Files.readAllLines(javaFile);
                     assertFalse(lines.isEmpty(), javaFile.getFileName() + " must not be empty");
-                    assertTrue(lines.get(0).startsWith("// Copyright (C) 2026 Dasik (Rifaditya) | GNU GPLv3"),
-                            "Missing required GPLv3 header in " + javaFile.getFileName());
+                    assertFalse((lines.get(0)).startsWith("// Copyright") || (lines.get(0)).contains("GNU GPLv3"),
+                            "Stale GNU GPLv3 header in " + javaFile.getFileName());
                 }
             }
         }

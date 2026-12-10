@@ -1,4 +1,3 @@
-// Copyright (C) 2026 Dasik (Rifaditya) | GNU GPLv3
 // Verified against: Minecraft 26.1.2
 package net.vanillaoutsider.betterdogs.combat;
 
@@ -124,8 +123,8 @@ public class WolfDamageMitigationTest {
         List<String> lines = Files.readAllLines(helperPath);
         assertFalse(lines.isEmpty(), "WolfProjectileInterceptHelper.java must not be empty");
 
-        assertEquals("// Copyright (C) 2026 Dasik (Rifaditya) | GNU GPLv3", lines.get(0).trim(),
-                "Must feature exact single-line GPLv3 license header");
+        assertFalse((lines.get(0).trim()).startsWith("// Copyright") || (lines.get(0).trim()).contains("GNU GPLv3"),
+                "Must omit stale per-file copyright/license header");
 
         assertTrue(lines.size() <= 350,
                 "WolfProjectileInterceptHelper must adhere to the single-purpose LOC law (currently: " + lines.size() + " LOC)");

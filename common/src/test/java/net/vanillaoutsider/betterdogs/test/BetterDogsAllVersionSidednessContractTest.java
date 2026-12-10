@@ -1,4 +1,3 @@
-// Copyright (C) 2026 Dasik (Rifaditya) | GNU GPLv3
 package net.vanillaoutsider.betterdogs.test;
 
 import com.google.gson.JsonArray;
@@ -30,8 +29,6 @@ import static org.junit.jupiter.api.Assertions.*;
  * - vanilla-outsider-better-dogs.mixins.json exists and all registered mixin classes exist in source.
  */
 public class BetterDogsAllVersionSidednessContractTest {
-
-    private static final String EXPECTED_LICENSE = "// Copyright (C) 2026 Dasik (Rifaditya) | GNU GPLv3";
 
     private static Path findProjectRoot() {
         Path dir = Paths.get(System.getProperty("user.dir")).toAbsolutePath();
@@ -98,8 +95,8 @@ public class BetterDogsAllVersionSidednessContractTest {
                     if (line1.startsWith("\uFEFF")) {
                         line1 = line1.substring(1);
                     }
-                    assertEquals(EXPECTED_LICENSE, line1,
-                        "Missing or incorrect license header on line 1 in: " + file.toString().replace('\\', '/'));
+                    assertFalse((line1).startsWith("// Copyright") || (line1).contains("GNU GPLv3"),
+                        "Stale per-file copyright/license header on line 1 in: " + file.toString().replace('\\', '/'));
                 }
             }
         }
