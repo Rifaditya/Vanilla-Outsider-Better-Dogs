@@ -3,7 +3,7 @@
 [![Minecraft](https://img.shields.io/badge/Minecraft-26.2-brightgreen.svg)](https://minecraft.net)
 [![Fabric Loader](https://img.shields.io/badge/Fabric-0.19.1+-blue.svg)](https://fabricmc.net)
 [![DasikLibrary](https://img.shields.io/badge/DasikLibrary-1.8.3+-orange.svg)](https://github.com/Rifaditya/DasikLibrary-Rebuilt)
-[![License: GPLv3](https://img.shields.io/badge/License-GPLv3-yellow.svg)](https://www.gnu.org/licenses/gpl-3.0)
+[![License: DSRL v1.0](https://img.shields.io/badge/License-DSRL%20v1.0-blue.svg)](https://rifaditya.github.io/DSRL/license.html)
 
 Welcome to the official GitHub Wiki for **Vanilla Outsider: Better Dogs**!
 

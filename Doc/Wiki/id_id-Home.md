@@ -4,7 +4,7 @@
 
 [![Minecraft Multi-Era](https://img.shields.io/badge/Minecraft-1.20.1%20%7C%201.21.x%20%7C%2026.x-brightgreen.svg)](https://minecraft.net)
 [![Fabric Loader](https://img.shields.io/badge/Fabric-0.15.0+-blue.svg)](https://fabricmc.net)
-[![License: GPLv3](https://img.shields.io/badge/License-GPLv3-yellow.svg)](https://www.gnu.org/licenses/gpl-3.0)
+[![License: DSRL v1.0](https://img.shields.io/badge/License-DSRL%20v1.0-blue.svg)](https://rifaditya.github.io/DSRL/license.html)
 
 Selamat datang di portal dokumentasi resmi untuk **Vanilla Outsider: Better Dogs**!
 
