@@ -1,4 +1,3 @@
-// Copyright (C) 2026 Dasik (Rifaditya) | GNU GPLv3
 // Verified against: Minecraft 1.21.11
 package net.vanillaoutsider.betterdogs;
 
@@ -279,8 +278,6 @@ public class DogPlayChoreographyTest {
         Path playPackagePath = baseDir.resolve("src/main/java/net/vanillaoutsider/betterdogs/ai/play");
         assertTrue(Files.exists(playPackagePath), "Play package path must exist: " + playPackagePath);
 
-        String expectedHeader = "// Copyright (C) 2026 Dasik (Rifaditya) | GNU GPLv3";
-
         try (Stream<Path> paths = Files.walk(playPackagePath)) {
             List<Path> javaFiles = paths.filter(p -> p.toString().endsWith(".java")).toList();
             assertFalse(javaFiles.isEmpty(), "Play package must contain java source files");
@@ -290,7 +287,7 @@ public class DogPlayChoreographyTest {
                 assertFalse(lines.isEmpty(), javaFile.getFileName() + " must not be empty");
 
                 // Check single-line GPLv3 header on line 1
-                assertEquals(expectedHeader, lines.get(0).trim(),
+                assertFalse((lines.get(0).trim()).startsWith("// Copyright") || (lines.get(0).trim()).contains("GNU GPLv3"),
                         "File " + javaFile.getFileName() + " must start with exact license header");
 
                 // Check 0 client imports
