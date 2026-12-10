@@ -1,4 +1,4 @@
-﻿<div align="center">
+<div align="center">
  
 <img src="https://raw.githubusercontent.com/Rifaditya/Vanilla-Outsider-Better-Dogs/refs/heads/26.2-core-alignment/Doc/Assets/banner.png" alt="Better Dogs Banner">
  
@@ -7,7 +7,7 @@
     <a href="https://www.curseforge.com/minecraft/mc-mods/fabric-api"><img src="https://img.shields.io/badge/Requires-Fabric_API-blue?style=for-the-badge&logo=fabric" alt="Requires Fabric API"></a>
     <a href="https://discord.gg/EV99bgAFqb" target="_blank" rel="noopener"><img src="https://img.shields.io/badge/Discord-Join_Community-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Join Discord"></a>
     <img src="https://img.shields.io/badge/Language-Java_25-orange?style=for-the-badge&logo=java" alt="Java 25">
-    <img src="https://img.shields.io/badge/License-GPLv3-green?style=for-the-badge" alt="License">
+    <a href="https://rifaditya.github.io/DSRL/license.html"><img src="https://img.shields.io/badge/License-DSRL%20v1.0-blue?style=for-the-badge" alt="License DSRL v1.0"></a>
     <img src="https://img.shields.io/badge/Minecraft-26.1+-brightgreen?style=for-the-badge" alt="Minecraft 26.1+">
 </p>
 
@@ -157,7 +157,7 @@ No messy config files. Better Dogs uses the **Native Minecraft Game Rules** syst
     </tr>
     <tr>
       <td><strong>License</strong></td>
-      <td><a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU General Public License v3.0 (GPLv3)</a></td>
+      <td><a href="https://rifaditya.github.io/DSRL/license.html">Dasik Source-on-Request License (DSRL v1.0)</a></td>
     </tr>
     <tr>
       <td><strong>Source Code</strong></td>
@@ -178,7 +178,7 @@ No messy config files. Better Dogs uses the **Native Minecraft Game Rules** syst
   <p><strong>📦 Modpack Permissions &amp; Distribution:</strong><br>
   You are fully welcome to include this mod in any modpack on any platform! However, the mod file must be downloaded directly through official distribution channels (<strong>CurseForge</strong> or <strong>Modrinth</strong>). Re-uploading, mirroring, or redistributing the original mod JAR to third-party mirror sites, scraper portals, or unauthorized launchers is strictly prohibited.</p>
   <p><strong>⚖️ License &amp; Fork Guidelines (No Zero-Change Re-uploads):</strong><br>
-  This project is open-source under the <strong>GNU GPLv3</strong>. You are fully encouraged to inspect the code, learn from it, and fork the repository to create genuine modifications, substantial feature expansions, or community ports&mdash;provided your project remains open-source under GPLv3 with proper attribution.<br>
+  This project is licensed under the <a href="https://rifaditya.github.io/DSRL/license.html"><strong>Dasik Source-on-Request License (DSRL v1.0)</strong></a> (Copyleft, Source-on-Request). You are welcome to request source access, inspect it, and create genuine modifications, substantial feature expansions, or community ports&mdash;provided your derivative remains under DSRL v1.0 with proper attribution and source availability.<br>
   <strong>However, straight 1:1 re-uploads, clone forks with no meaningful functional changes, or re-publishing identical builds under different project names (e.g. to farm downloads or rewards) are strictly forbidden.</strong></p>
 </blockquote>
 
