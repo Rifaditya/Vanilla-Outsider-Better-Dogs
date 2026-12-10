@@ -146,7 +146,7 @@ Better Dogs uses the **Native Minecraft Game Rules** system. All 50+ mod paramet
 - **Support Me**: [Ko-fi](https://ko-fi.com/dasikigaijin)
 
 ### 💖 Support the Project
-Keeping this mod open-source, up-to-date, and completely free takes a massive amount of time and dedication. If you like the mod, please support me! Even if you build and use the latest code straight from this repository, **downloading the mod on Modrinth or CurseForge** generates crucial support that keeps this project alive.
+Keeping this mod source-available, up-to-date, and completely free takes a massive amount of time and dedication. If you like the mod, please support me! Even if you build and use the latest code straight from this repository, **downloading the mod on Modrinth or CurseForge** generates crucial support that keeps this project alive.
 
 <p align="center">
 
@@ -159,7 +159,7 @@ Keeping this mod open-source, up-to-date, and completely free takes a massive am
 > [!NOTE]
 > **Indonesian Users:** SocioBuzz and Saweria support local payment methods (Gopay, OVO, Dana, etc.) if you want to support me without using PayPal/Ko-fi!
 
-You can also donate directly to help cover hosting and development costs. Every single download, share, and donation really helps me keep this mod open-source and active!
+You can also donate directly to help cover hosting and development costs. Every single download, share, and donation really helps me keep this mod source-available and active!
 - **Download on Modrinth**: [Modrinth Page](https://modrinth.com/mod/vanilla-outsider-better-dogs)
 - **Download on CurseForge**: [CurseForge Page](https://www.curseforge.com/minecraft/mc-mods/vanilla-outsider-better-dogs)
 
