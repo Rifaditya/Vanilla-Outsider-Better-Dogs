@@ -1,4 +1,3 @@
-// Copyright (C) 2026 Dasik (Rifaditya) | GNU GPLv3
 package net.vanillaoutsider.betterdogs.command;
 
 import net.minecraft.SharedConstants;
@@ -31,7 +30,6 @@ import static org.junit.jupiter.api.Assertions.*;
 @DisplayName("BL-BD-066: Better Dogs Command Interactivity & Component AST Tests")
 class BetterDogsCommandInteractivityTest {
 
-    private static final String EXPECTED_LICENSE = "// Copyright (C) 2026 Dasik (Rifaditya) | GNU GPLv3";
     private static final String HELP_HEADER = "--- Vanilla Outsider: Better Dogs Commands ---";
 
     @BeforeAll
@@ -201,7 +199,7 @@ class BetterDogsCommandInteractivityTest {
             if (line1.startsWith("\uFEFF")) {
                 line1 = line1.substring(1);
             }
-            assertEquals(EXPECTED_LICENSE, line1, "Line 1 GPLv3 header mismatch in " + fileName);
+            assertFalse((line1).startsWith("// Copyright") || (line1).contains("GNU GPLv3"), "Stale per-file copyright/license header on line 1 in " + fileName);
 
             String content = String.join("\n", lines);
             assertFalse(content.contains("net.minecraft.client."), "Server command class must not import net.minecraft.client.*: " + fileName);

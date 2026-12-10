@@ -1,4 +1,3 @@
-// Copyright (C) 2026 Dasik (Rifaditya) | GNU GPLv3
 // Verified against: Minecraft 1.21.1
 package net.vanillaoutsider.betterdogs;
 
@@ -715,8 +714,8 @@ class SittingPoseStateTransitionTest {
         };
         for (String rel : guardedFiles) {
             List<String> lines = Files.readAllLines(mainJava.resolve(rel), StandardCharsets.UTF_8);
-            assertEquals("// Copyright (C) 2026 Dasik (Rifaditya) | GNU GPLv3", lines.get(0).trim(),
-                    "Exact GPLv3 header required on line 1 in " + rel);
+            assertFalse((lines.get(0).trim()).startsWith("// Copyright") || (lines.get(0).trim()).contains("GNU GPLv3"),
+                    "Stale per-file copyright/license header found on line 1 in " + rel);
             String joined = String.join("\n", lines);
             assertFalse(joined.contains(clientPkg), "Zero client imports allowed in " + rel);
             assertFalse(joined.contains("com.mojang.blaze3d."), "Zero Blaze3D imports allowed in " + rel);
