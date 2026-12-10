@@ -1,4 +1,3 @@
-// Copyright (C) 2026 Dasik (Rifaditya) | GNU GPLv3
 package net.vanillaoutsider.betterdogs.world;
 
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;

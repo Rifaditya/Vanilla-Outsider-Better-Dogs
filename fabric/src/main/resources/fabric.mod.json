@@ -12,7 +12,7 @@
     "sources": "https://github.com/Rifaditya/Vanilla-Outsider-Better-Dogs",
     "issues": "https://github.com/Rifaditya/Vanilla-Outsider-Better-Dogs/issues"
   },
-  "license": "GPL-3.0-or-later",
+  "license": "DSRL-1.0",
   "icon": "assets/vanilla-outsider-better-dogs/icon.png",
   "environment": "*",
   "entrypoints": {

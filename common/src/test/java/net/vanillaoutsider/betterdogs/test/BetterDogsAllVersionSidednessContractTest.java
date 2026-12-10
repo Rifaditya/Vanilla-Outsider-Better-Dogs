@@ -1,4 +1,3 @@
-// Copyright (C) 2026 Dasik (Rifaditya) | GNU GPLv3
 package net.vanillaoutsider.betterdogs.test;
 
 import com.google.gson.JsonArray;
@@ -24,8 +23,6 @@ import static org.junit.jupiter.api.Assertions.*;
 
 @DisplayName("Pillar 5: Sidedness, Manifest & License Hygiene Contract Test Suite")
 public class BetterDogsAllVersionSidednessContractTest {
-
-    private static final String EXPECTED_LICENSE = "// Copyright (C) 2026 Dasik (Rifaditya) | GNU GPLv3";
 
     private static Path findCommonRoot() {
         Path dir = Paths.get(System.getProperty("user.dir")).toAbsolutePath();
@@ -70,8 +67,8 @@ public class BetterDogsAllVersionSidednessContractTest {
                     List<String> lines = Files.readAllLines(file, StandardCharsets.UTF_8);
                     assertFalse(lines.isEmpty(), "Java file is empty: " + file);
                     String firstLine = lines.get(0).trim();
-                    assertEquals(EXPECTED_LICENSE, firstLine,
-                            "Missing or corrupted GPLv3 license header on line 1 of " + file.getFileName());
+                    assertFalse((firstLine).startsWith("// Copyright") || (firstLine).contains("GNU GPLv3"),
+                            "Stale per-file copyright/license header on line 1 of " + file.getFileName());
                 }
             }
         }
