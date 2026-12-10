@@ -93,7 +93,7 @@ jar {
             'Implementation-Vendor': 'Dasik (Rifaditya)',
             'X-Origin-Author': 'Dasik (Rifaditya)',
             'X-Origin-Repository': 'https://github.com/Rifaditya',
-            'X-Origin-License': 'GNU GPLv3'
+            'X-Origin-License': 'DSRL v1.0'
         )
     }
 }
